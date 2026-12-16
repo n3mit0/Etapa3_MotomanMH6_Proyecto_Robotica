@@ -2,7 +2,6 @@ from robodk.robolink import Robolink
 import tkinter as tk
 from tkinter import ttk, scrolledtext, messagebox
 
-
 # =============================================================================
 # PALETA DE COLORES (MODIFICA AQUÍ)
 # =============================================================================
@@ -68,6 +67,11 @@ COLORES = {
     "led_WAIT_etiqueta":    "#FDE8C4",  # Tono suave a juego con WAIT
     "led_FAULT_etiqueta":   "#FCD2D2",  # Tono suave a juego con FAULT
     "led_DONE_etiqueta":    "#E5CEFA",  # Tono suave a juego con DONE
+
+    # Botones de rutina (con íconos)
+    "btn_rutina_bg":        "#f4f1f8",  # Fondo normal
+    "btn_rutina_sel_bg":    "#e6c2f9",  # Fondo cuando está seleccionada
+    "btn_rutina_sel_borde": "#9b26d9",  # Borde morado al estar activa
 }
 
 NOMBRES_RUTINAS = {
@@ -290,8 +294,21 @@ class PanelHMI:
             messagebox.showerror("Error de conexión", f"No se pudo conectar a RoboDK:\n{e}")
             raise
 
-        self.var_r1 = tk.IntVar(value=a_bit(self.rdk.getParam("DI_R1")))
-        self.var_r2 = tk.IntVar(value=a_bit(self.rdk.getParam("DI_R2")))
+        r1_ini = a_bit(self.rdk.getParam("DI_R1"))
+        r2_ini = a_bit(self.rdk.getParam("DI_R2"))
+        self.rutina_actual = r1_ini | (r2_ini << 1)
+        self.stop_activo = bool(a_bit(self.rdk.getParam("DI_STOP")))
+        self.ultimo_log = ""
+        self.leds = {}
+        self.btns_rutina = {}
+
+        # Cargar íconos (si salen muy grandes, agrega .subsample(2, 2) al final)
+        self.iconos_rutina = {
+            1: tk.PhotoImage(file=r"C:\Users\Nemito\Documents\Uni\robotica\proyecto\Images\te_icon.png").subsample(20, 20),
+            2: tk.PhotoImage(file=r"C:\Users\Nemito\Documents\Uni\robotica\proyecto\Images\union_icon.png").subsample(10, 10),
+            3: tk.PhotoImage(file=r"C:\Users\Nemito\Documents\Uni\robotica\proyecto\Images\codo_icon.png").subsample(10, 10),
+        }
+        
         self.stop_activo = bool(a_bit(self.rdk.getParam("DI_STOP")))
         self.ultimo_log = ""
         self.leds = {}
@@ -304,7 +321,7 @@ class PanelHMI:
             self.entry_d.delete(0, "end")
             self.entry_d.insert(0, str(d_actual))
 
-        self._actualizar_rutina_label()
+        self._actualizar_botones_rutina()
         self._actualizar_aspecto_stop()
         self._refrescar()
 
@@ -359,31 +376,36 @@ class PanelHMI:
         f_rut = tk.Frame(frame_izq, bg=COLORES["fondo_paneles"])
         f_rut.pack(fill="x", pady=(0, 6))
 
-        tk.Checkbutton(
-            f_rut,
-            text="R1 (bit 0)",
-            variable=self.var_r1,
-            command=self._actualizar_rutina_label,
-            font=("Segoe UI", 11, "bold"),
-            fg=COLORES["texto_principal"],
-            bg=COLORES["fondo_paneles"],
-            selectcolor=COLORES["fondo_checkbox"],
-            activebackground=COLORES["fondo_paneles"],
-            activeforeground=COLORES["texto_principal"],
-        ).pack(side="left", padx=(0, 15))
+        # Botones de selección de rutina con íconos (reemplazan R1 y R2)
+        f_rut = tk.Frame(frame_izq, bg=COLORES["fondo_paneles"])
+        f_rut.pack(fill="x", pady=(0, 8))
 
-        tk.Checkbutton(
-            f_rut,
-            text="R2 (bit 1)",
-            variable=self.var_r2,
-            command=self._actualizar_rutina_label,
-            font=("Segoe UI", 11, "bold"),
-            fg=COLORES["texto_principal"],
-            bg=COLORES["fondo_paneles"],
-            selectcolor=COLORES["fondo_checkbox"],
-            activebackground=COLORES["fondo_paneles"],
-            activeforeground=COLORES["texto_principal"],
-        ).pack(side="left")
+        opciones_rutina = [
+            (1, "T y tubos"),
+            (2, "Unión"),
+            (3, "Codo"),
+        ]
+
+        for num, texto in opciones_rutina:
+            btn = tk.Button(
+                f_rut,
+                text=texto,
+                image=self.iconos_rutina[num],
+                compound="top",  # Imagen arriba, texto abajo
+                command=lambda n=num: self._seleccionar_rutina(n),
+                font=("Segoe UI", 9, "bold"),
+                fg=COLORES["texto_principal"],
+                bg=COLORES["btn_rutina_bg"],
+                activebackground=COLORES["btn_rutina_sel_bg"],
+                relief="flat",
+                bd=2,
+                highlightthickness=2,
+                padx=6,
+                pady=6,
+                cursor="hand2",
+            )
+            btn.pack(side="left", expand=True, fill="x", padx=3)
+            self.btns_rutina[num] = btn
 
         self.lbl_rutina = tk.Label(
             frame_izq,
@@ -574,23 +596,40 @@ class PanelHMI:
     # -------------------------------------------------------------------------
     # Acciones locales de vista previa (sin RoboDK)
     # -------------------------------------------------------------------------
-    def _actualizar_rutina_label(self):
-        self._set_di("R1", self.var_r1.get())
-        self._set_di("R2", self.var_r2.get())
-        rutina = self.var_r1.get() | (self.var_r2.get() << 1)
-        self.lbl_rutina.config(text=f"Rutina seleccionada: {NOMBRES_RUTINAS[rutina]}")
+    def _seleccionar_rutina(self, rutina: int):
+        # Si vuelves a pulsar la rutina activa, vuelve a 0 (Ninguna)
+        self.rutina_actual = 0 if self.rutina_actual == rutina else rutina
+
+        # Descompone la rutina en bits R1 (bit 0) y R2 (bit 1) para RoboDK
+        r1 = self.rutina_actual & 1
+        r2 = (self.rutina_actual >> 1) & 1
+        self._set_di("R1", r1)
+        self._set_di("R2", r2)
+        self._actualizar_botones_rutina()
+
+    def _actualizar_botones_rutina(self):
+        self.lbl_rutina.config(
+            text=f"Rutina seleccionada: {NOMBRES_RUTINAS[self.rutina_actual]}"
+        )
+        for num, btn in self.btns_rutina.items():
+            if num == self.rutina_actual:
+                btn.config(
+                    bg=COLORES["btn_rutina_sel_bg"],
+                    highlightbackground=COLORES["btn_rutina_sel_borde"],
+                    relief="solid",
+                )
+            else:
+                btn.config(
+                    bg=COLORES["btn_rutina_bg"],
+                    highlightbackground=COLORES["fondo_paneles"],
+                    relief="flat",
+                )
 
     def _set_di(self, nombre: str, valor: int):
         try:
             self.rdk.setParam(f"DI_{nombre}", int(valor))
         except Exception:
             pass
-
-    def _actualizar_rutina_label(self):
-        self._set_di("R1", self.var_r1.get())
-        self._set_di("R2", self.var_r2.get())
-        rutina = self.var_r1.get() | (self.var_r2.get() << 1)
-        self.lbl_rutina.config(text=f"Rutina seleccionada: {NOMBRES_RUTINAS[rutina]}")
 
     def _toggle_stop(self):
         self.stop_activo = not self.stop_activo
