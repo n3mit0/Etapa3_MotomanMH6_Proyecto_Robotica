@@ -1,3 +1,102 @@
+<div align="center">
+<picture>
+    <source srcset="https://imgur.com/5bYAzsb.png" media="(prefers-color-scheme: dark)">
+    <source srcset="https://imgur.com/Os03JoE.png" media="(prefers-color-scheme: light)">
+    <img src="https://imgur.com/Os03JoE.png" alt="Escudo UNAL" width="350px">
+</picture>
+
+<h3>Curso de Robótica Industrial 2026-II · LabSIR</h3>
+
+<h1>Clasificación y Ensamblaje Colaborativo de Tuberías de PVC</h1>
+
+<h2>Profesores: <br>Pedro Fabián Cárdenas Herrera <br> Manuel Felipe Carranza Montenegro</h2>
+
+<h4>Diego A. Barragan M.<br>
+    Julieth M. Rojas C.</h4>
+
+<p>
+  <img alt="ABB" src="https://img.shields.io/badge/ABB-IRB%20140-5E8D5A?logo=ABB&logoColor=white">
+  <img alt="RobotStudio" src="https://img.shields.io/badge/RobotStudio-RAPID-41C9D0?logo=robotstudio&logoColor=white">
+  <img alt="Yaskawa" src="https://img.shields.io/badge/Yaskawa-Motoman%20MH6-FFE500?logo=Yaskawa&logoColor=black">
+  <img alt="RoboDK" src="https://img.shields.io/badge/RoboDK-Simulation-0092F3?logo=RoboDK&logoColor=white">
+  <img alt="EPSON" src="https://img.shields.io/badge/EPSON-T3%20401S-00B0B9?logo=Epson&logoColor=white">
+  <img alt="Robotis Dynamixel" src="https://img.shields.io/badge/Robotis%20Dynamixel-PhantomX%20Pincher-FF6600?logo=robotis&logoColor=white">
+  <img alt="Python" src="https://img.shields.io/badge/Python-Programming-3776AB?logo=python&logoColor=white">
+</p>
+</div>
+
+---
+
+## Descripción
+
+Este repositorio documenta el proyecto de la línea de producción automatizada del laboratorio **LabSIR** (Universidad Nacional de Colombia), conformada por **cuatro estaciones interdependientes** que clasifican, orientan, ensamblan (sin adhesivos) y verifican accesorios y tubería de **PVC de 1/2"** según una receta.
+
+La línea opera en dos modos:
+
+- **Modo C (Clasificación y distribución):** identifica, orienta, transfiere y clasifica las piezas sin inserción.
+- **Modo E (Clasificación y ensamblaje):** clasifica, orienta, ensambla por presión controlada y verifica el subconjunto.
+
+| Etapa | Robot industrial | Robot auxiliar | Software | Función |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | ABB IRB 140 "Caín" | PhantomX Pincher P1 | RobotStudio (RAPID) | Identificación, preseparación y clasificación |
+| 2 | Epson T3 401S "Junior" | PhantomX Pincher P2 | EPSON RC+ (SPEL+) | Selección, orientación y alimentación del útil |
+| 3 | Yaskawa Motoman MH6 "El Chambeador" | PhantomX Pincher P3 *(no integrado)* | RoboDK (Python) | Sujeción guiada e inserción controlada |
+| 4 | ABB IRB 140 "Abel" | PhantomX Pincher P4 | RobotStudio (RAPID) | Inspección, aceptación y distribución final |
+
+---
+
+## Objetivos del repositorio
+
+- Organizar el desarrollo del proyecto de la línea de producción por estaciones.
+- Documentar procedimientos, código, simulaciones, pruebas y evidencias.
+- Presentar formalmente a los integrantes del equipo y su aporte.
+- Mantener una estructura clara y ordenada para la evaluación.
+
+---
+
+## Integrantes del equipo
+
+### Diego A. Barragan M.
+
+- **Nombre completo:** Diego A. Barragan M.
+- **Carrera:** Ingeniería Mecatrónica
+- **Correo institucional:** dbarraganm@unal.edu.co
+- **Usuario de GitHub:** [Chopsueyb](https://github.com/Chopsueyb)
+- **Rol en el equipo:** Documentación, modelado y control de robots
+- **Intereses:** Robótica autónoma, móvil y agrícola
+- **Descripción breve:**  
+  Estudiante de octavo semestre de Ingeniería Mecatrónica de la Universidad Nacional de Colombia.
+
+---
+
+### Julieth M. Rojas C.
+
+- **Nombre completo:** Julieth M. Rojas C.
+- **Carrera:** Ingeniería Mecatrónica
+- **Correo institucional:** julrojasc@unal.edu.co
+- **Usuario de GitHub:** [n3mit0](https://github.com/n3mit0)
+- **Rol en el equipo:** Programación, simulación y control de robots
+- **Intereses:** Robótica autónoma, móvil y agrícola
+- **Descripción breve:**  
+  Estudiante de octavo semestre de Ingeniería Mecatrónica de la Universidad Nacional de Colombia.
+
+---
+
+## Contenido del repositorio
+
+| Carpeta | Contenido |
+| :--- | :--- |
+| `01_arquitectura_global/` | Documento técnico global, distribución en planta, seguridad y protocolos |
+| `02_estacion_clasificacion_ABB_Pincher/` | Estación 1: ABB IRB 140 "Caín" + Pincher P1 |
+| `03_estacion_orientacion_Epson_Pincher/` | Estación 2: Epson T3 401S "Junior" + Pincher P2 |
+| `04_estacion_ensamble_Motoman_Pincher/` | Estación 3: Yaskawa Motoman MH6 (`proyecto_v2.py`) |
+| `05_estacion_verificacion_ABB_Pincher/` | Estación 4: ABB IRB 140 "Abel" + Pincher P4 |
+| `06_vision_artificial/` | Dataset, calibración, clasificación e inspección |
+| `07_hmi_integracion/` | HMI común de línea y HMI local de la Estación 3 (`panel_grap_hmi.py`) |
+| `08_simulaciones_cad/` | Estaciones virtuales, CAD y planos |
+| `09_pruebas_resultados/` | Matriz de pruebas, tiempos de ciclo y métricas |
+| `10_videos_evidencias/` | Capturas y enlace al vídeo final |
+
 # Clasificación y Ensamblaje Colaborativo de Tuberías de PVC — LabSIR (2026-II)
 
 **Universidad Nacional de Colombia — Curso de Robótica Industrial (LabSIR)**
