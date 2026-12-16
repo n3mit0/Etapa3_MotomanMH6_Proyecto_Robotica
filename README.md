@@ -77,33 +77,6 @@ La línea opera en dos modos:
 
 ---
 
-## Contenido del repositorio
-
-| Carpeta | Contenido |
-| :--- | :--- |
-| `01_arquitectura_global/` | Documento técnico global, distribución en planta, seguridad y protocolos |
-| `02_estacion_clasificacion_ABB_Pincher/` | Estación 1: ABB IRB 140 "Caín" + Pincher P1 |
-| `03_estacion_orientacion_Epson_Pincher/` | Estación 2: Epson T3 401S "Junior" + Pincher P2 |
-| `04_estacion_ensamble_Motoman_Pincher/` | Estación 3: Yaskawa Motoman MH6 (`proyecto_v2.py`) |
-| `05_estacion_verificacion_ABB_Pincher/` | Estación 4: ABB IRB 140 "Abel" + Pincher P4 |
-| `06_vision_artificial/` | Dataset, calibración, clasificación e inspección |
-| `07_hmi_integracion/` | HMI común de línea y HMI local de la Estación 3 (`panel_grap_hmi.py`) |
-| `08_simulaciones_cad/` | Estaciones virtuales, CAD y planos |
-| `09_pruebas_resultados/` | Matriz de pruebas, tiempos de ciclo y métricas |
-| `10_videos_evidencias/` | Capturas y enlace al vídeo final |
-
-# Clasificación y Ensamblaje Colaborativo de Tuberías de PVC — LabSIR (2026-II)
-
-**Universidad Nacional de Colombia — Curso de Robótica Industrial (LabSIR)**
-
-Repositorio común de la línea de producción automatizada de cuatro estaciones interdependientes para la clasificación, orientación, ensamblaje desmontable (sin adhesivos) y verificación de accesorios y tubería de **PVC de 1/2"** según receta.
-
-> **Estado actual del repositorio:**
-> - **Estación 3 — Yaskawa Motoman MH6 ("El Chambeador"):** lógica de control implementada en `proyecto_v2.py`, simulación de E/S por parámetros de RoboDK e interfaz HMI local en `panel_grap_hmi.py` *(pendiente de registro de pruebas en laboratorio y coordinación digital con estaciones vecinas)*.
-> - **Alcance respecto al robot auxiliar PhantomX Pincher P3:** no fue posible establecer comunicación con el equipo responsable del **Pincher P3** asignado a la Estación 3. Por ello, se implementó únicamente la operación del **Yaskawa Motoman MH6**, manteniendo fija la posición de la pieza base (T, unión o codo) en el puesto de trabajo.
-> - **Estaciones 1, 2, 4, Visión Artificial e Integración Global:** secciones estructuradas con marcadores `[POR COMPLETAR]` para diligenciar con los demás equipos de la línea.
-
----
 
 ## Estructura del repositorio
 
