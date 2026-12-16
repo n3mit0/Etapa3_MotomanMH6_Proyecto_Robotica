@@ -15,13 +15,8 @@
     Julieth M. Rojas C.</h4>
 
 <p>
-  <img alt="ABB" src="https://img.shields.io/badge/ABB-IRB%20140-5E8D5A?logo=ABB&logoColor=white">
-  <img alt="RobotStudio" src="https://img.shields.io/badge/RobotStudio-RAPID-41C9D0?logo=robotstudio&logoColor=white">
+ 
   <img alt="Yaskawa" src="https://img.shields.io/badge/Yaskawa-Motoman%20MH6-FFE500?logo=Yaskawa&logoColor=black">
-  <img alt="RoboDK" src="https://img.shields.io/badge/RoboDK-Simulation-0092F3?logo=RoboDK&logoColor=white">
-  <img alt="EPSON" src="https://img.shields.io/badge/EPSON-T3%20401S-00B0B9?logo=Epson&logoColor=white">
-  <img alt="Robotis Dynamixel" src="https://img.shields.io/badge/Robotis%20Dynamixel-PhantomX%20Pincher-FF6600?logo=robotis&logoColor=white">
-  <img alt="Python" src="https://img.shields.io/badge/Python-Programming-3776AB?logo=python&logoColor=white">
 </p>
 </div>
 
