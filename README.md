@@ -196,6 +196,8 @@ La estación ejecuta la toma (*pick*) de piezas desde un punto fijo y su inserci
 
 ### 4.3 Sistemas de referencia (Frames y Targets) y parámetros
 
+![HMI local de la Estación 3](Images/frames.png)
+
 Para evitar ambigüedad (existe otro `Target 2` dentro de `Pieza`), el programa busca cada target **únicamente entre los hijos directos** de su frame padre:
 
 | Frame padre | Ítem | Tipo | Función en la estación |
@@ -436,6 +438,8 @@ sequenceDiagram
 
 Interfaz desarrollada en `tkinter` con widgets personalizados (`BarraProgresoRedondeada`, `BotonRedondeado`) y refresco cada `150 ms`:
 
+![HMI local de la Estación 3](Images/hmi.png)
+
 | Elemento en pantalla | Tipo | Señal / Parámetro | Función |
 | :--- | :--- | :--- | :--- |
 | Indicador superior | Texto grande | `HMI_ESTADO` | Estado actual (*Listo*, *Ejecutando rutina X*, *Paro de emergencia - requiere RESET*, *Terminado*, *Programa detenido*). |
@@ -459,7 +463,7 @@ Interfaz desarrollada en `tkinter` con widgets personalizados (`BarraProgresoRed
 
 ### 8.1 Simulación en RoboDK (Estación 3)
 
-1. Cargar `08_simulaciones_cad/robodk/[NOMBRE_ESTACION].rdk` *(confirmar nombre exacto del archivo)*.
+1. Cargar `08_simulaciones_cad/robodk/proyecto.rdk`.
 2. Verificar en el árbol: robot **Yaskawa Motoman MH6**, herramienta `Ventosas`, frame `Mesa` (`Home`, `Target 2`, sub-frame `Pieza`) y targets hijos de `Pieza` (`Target izq`, `Target der`, `Target arriba`).
 3. Confirmar modo **Simular** (clic derecho sobre `proyecto_v2` → *Ejecutar en el robot* desmarcado).
 
