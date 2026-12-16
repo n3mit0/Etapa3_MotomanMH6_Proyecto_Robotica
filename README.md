@@ -95,7 +95,7 @@ proyecto_linea_pvc_labsir/
 │   └── panel_grap_hmi.py                        # Interfaz gráfica en tkinter conectada a RoboDK (Estación 3)
 ├── 08_simulaciones_cad/                         # Estaciones virtuales (RobotStudio, RoboDK, EPSON RC+), CAD y planos
 │   ├── robodk/
-│   │   └── [NOMBRE_ESTACION].rdk                # [POR COMPLETAR: archivo de estación RoboDK]
+│   │   └── proyecto.rdk                         # [POR COMPLETAR: archivo de estación RoboDK]
 │   ├── cad/                                     # [POR COMPLETAR: STEP/SLDPRT de grippers y fixtures]
 │   ├── planos/                                  # [POR COMPLETAR: planos acotados en PDF]
 │   └── fotos/                                   # [POR COMPLETAR: fotos de montaje real]
