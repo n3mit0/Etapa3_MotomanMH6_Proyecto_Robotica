@@ -103,11 +103,8 @@ proyecto_linea_pvc_labsir/
 │   └── matriz_pruebas.md
 └── 10_videos_evidencias/                        # Capturas HMI/simulaciones y enlace al vídeo final
     └── img/
-        ├── hmi_idle.png                         # [POR COMPLETAR: captura HMI en reposo/Listo]
-        ├── hmi_run.png                          # [POR COMPLETAR: captura HMI ejecutando rutina]
-        ├── hmi_stop_fault.png                   # [POR COMPLETAR: captura HMI en Paro de emergencia]
-        ├── hmi_done.png                         # [POR COMPLETAR: captura HMI en Terminado]
-        ├── robodk_estacion.png                  # [POR COMPLETAR: vista general en RoboDK]
+        ├── hmi.png                         
+        ├── frames.png                  
         └── robodk_frames_targets.png            # [POR COMPLETAR: árbol de frames y targets]
 ```
 
