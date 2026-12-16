@@ -49,7 +49,7 @@ NOMBRES_RUTINAS = {
 
 # Parámetros geométricos y de movimiento
 D_INICIAL = 18.0       # mm: distancia de encaje (modificable en vivo desde HMI)
-Z_AGARRE = 50.0        # mm respecto al eje Z del tool para bajar a agarrar
+Z_AGARRE =  40.0       # mm respecto al eje Z del tool para bajar a agarrar
 Z_LEVANTAR = -200.0    # mm respecto al eje Z del tool para levantar/alejarse
 VELOCIDAD_MM_S = 300   # mm/s
 ROUNDING_MM = 5        # mm (usa 0 si necesitas parada exacta sin blending)
@@ -62,7 +62,7 @@ STOP_EN_MOVIMIENTO = True
 # Nombres de ítems en la estación de RoboDK
 NOMBRE_FRAME = "Mesa"
 NOMBRE_FRAME_PIEZA = "Pieza"
-NOMBRE_TOOL = "Ventosas"
+NOMBRE_TOOL = "Gripper"
 
 # Parámetros auxiliares de comunicación con el HMI
 PARAM_ESTADO   = "HMI_ESTADO"
