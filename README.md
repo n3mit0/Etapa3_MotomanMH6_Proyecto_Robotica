@@ -135,7 +135,7 @@ Etapa3_MotomanMH6_Proyecto_Robotica/
 
 ---
 
-## 1. Contexto de arquitectura global y seguridad (`01_arquitectura_global/`)
+## 1. Contexto de arquitectura global y seguridad
 
 ### 1.1 Modos de operación y recetas de la línea LabSIR
 
@@ -445,9 +445,9 @@ Interfaz desarrollada en `tkinter` con widgets personalizados (`BarraProgresoRed
 
 ---
 
-## 4. Simulación y diseño mecánico (`08_simulaciones_cad/`)
+## 4. Simulación y diseño mecánico 
 
-### 4.1 Simulación en RoboDK (`08_simulaciones_cad/robodk/proyecto.rdk`)
+### 4.1 Simulación en RoboDK 
 
 1. Cargar `RoboDK/proyecto.rdk`.
 2. Verificar en el árbol: robot **Yaskawa Motoman MH6**, herramienta `Gripper`, frame `Mesa` (`Home`, `Target 2`, sub-frame `Pieza`) y targets hijos de `Pieza` (`Target izq`, `Target der`, `Target arriba`).
@@ -491,7 +491,7 @@ Para sustituir la ausencia del robot auxiliar Pincher P3 y garantizar repetibili
 
 ---
 
-## 5. Pruebas y resultados (`09_pruebas_resultados/`)
+## 5. Pruebas y resultados 
 
 **Archivo en el repositorio:** `09_pruebas_resultados/matriz_pruebas.md`.
 
@@ -568,9 +568,7 @@ Para sustituir la ausencia del robot auxiliar Pincher P3 y garantizar repetibili
 
 - [ ] Completar las fichas de integrantes de **Issac Jordan** y **Felipe Vargas** y actualizar la matriz en `responsables.md`.
 - [ ] Completar los parámetros de impresión 3D y medidas físicas de `Base for T`, `Base for pipe` y `Gripper` en la Sección 4.3.
-- [ ] Subir planos acotados en PDF a `08_simulaciones_cad/planos/`.
 - [ ] Confirmar si la Rutina 2 (`Unión`) permanece en `Target arriba` o requiere dos inserciones (`izq` + `der`).
-- [ ] Diligenciar resultados y evidencias de `PR-01` a `PR-10` en `09_pruebas_resultados/matriz_pruebas.md` y en la Sección 5.
 - [ ] Completar tiempos de ciclo, métricas de desempeño y análisis de fallas en la Sección 5.2.
 - [ ] Agregar el esquema de distribución física de la celda, modelo exacto del controlador Yaskawa y evaluación de riesgos en la Sección 1.3 / 2.1.
 - [ ] Insertar el enlace al vídeo final en la Sección 6.
