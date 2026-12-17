@@ -233,7 +233,7 @@ La estación ejecuta la toma (*pick*) de tubos desde un puesto fijo (`Target 2`)
 | :---: | :---: | :--- | :---: | :--- |
 | `0 0` | `0` | Ninguna | — | `START` se ignora y se registra aviso en el log. |
 | `0 1` | `1` | T y dos tubos | `E3` | Coloca tubo en `Target izq`, luego en `Target der` y regresa a `Home`. |
-| `1 0` | `2` | Unión | `E1` | Coloca tubo en `Target arriba` y regresa a `Home` *(las líneas de `izq`/`der` están comentadas en el código)*. |
+| `1 0` | `2` | Unión | `E1` | Coloca tubo en `Target arriba` y regresa a `Home`. |
 | `1 1` | `3` | Codo con ajuste a la izquierda | `E2` | Coloca tubo en `Target izq` y regresa a `Home`. |
 
 ### 2.3 Sistemas de referencia (Frames y Targets) y parámetros
