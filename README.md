@@ -196,9 +196,9 @@ La **Estación 3** participa directamente en las recetas del **Modo E**:
 
 ```mermaid
 flowchart LR
-    E1["Estación 1: ABB Caín + P1<br/>(Otro equipo)"] -.-> E2["Estación 2: Epson Junior + P2<br/>(Otro equipo)"]
-    E2 -.-> E3["Estación 3: Yaskawa Motoman MH6<br/>Simulación completa + HMI (sin Pincher P3)<br/>[IMPLEMENTADO EN ESTE REPOSITORIO]"]
-    E3 -.-> E4["Estación 4: ABB Abel + P4<br/>(Otro equipo)"]
+    E1["Estación 1: ABB Caín + P1<br>(Otro equipo)"] -.-> E2["Estación 2: Epson Junior + P2<br>(Otro equipo)"]
+    E2 -.-> E3["Estación 3: Yaskawa Motoman MH6<br>Simulación completa + HMI (sin Pincher P3)<br><b>IMPLEMENTADO EN ESTE REPOSITORIO</b>"]
+    E3 -.-> E4["Estación 4: ABB Abel + P4<br>(Otro equipo)"]
 ```
 
 ### 1.3 Distribución de celda y seguridad
