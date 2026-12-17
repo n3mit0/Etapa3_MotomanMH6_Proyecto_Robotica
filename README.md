@@ -188,9 +188,9 @@ flowchart LR
 
 ---
 
-## 2. Estación 3 — Ensamble con Yaskawa Motoman MH6 (`04_estacion_ensamble_Motoman_Pincher/`)
+## 2. Estación 3 — Ensamble con Yaskawa Motoman MH6 
 
-**Archivo principal:** `04_estacion_ensamble_Motoman_Pincher/proyecto_v2.py`.
+**Archivo principal:** `RoboDK/proyecto_v2.py`.
 
 ### 2.1 Equipos y alcance implementado
 
@@ -213,9 +213,9 @@ La estación ejecuta la toma (*pick*) de tubos desde un puesto fijo (`Target 2`)
 
 ### 2.3 Sistemas de referencia (Frames y Targets) y parámetros
 
-![Sistemas de referencia (Frames) de la Estación 3](10_videos_evidencias/img/frames.png)
+![Sistemas de referencia (Frames) de la Estación 3](images/frames.png)
 
-![Árbol de frames y targets en RoboDK](10_videos_evidencias/img/robodk_frames_targets.png)
+![Árbol de frames y targets en RoboDK](images/robodk_frames_targets.png)
 
 Para evitar ambigüedad de nombres en la estación (existe otro `Target 2` dentro del sub-frame `Pieza`), la función `get_target_en_frame()` busca cada target **únicamente entre los hijos directos** de su frame padre:
 
@@ -247,9 +247,9 @@ El controlador selecciona automáticamente el modo de E/S evaluando `RDK.RunMode
 ```mermaid
 flowchart LR
     subgraph PC["PC de Operación / Simulación"]
-        HMI["HMI local<br/>07_hmi_integracion/panel_grap_hmi.py"]
+        HMI["HMI local<br/>HMI/panel_grap_hmi.py"]
         PARAMS["Parámetros de estación RoboDK<br/>DI_* / DO_* / HMI_*"]
-        PROG["Programa principal<br/>04_estacion_ensamble_Motoman_Pincher/proyecto_v2.py"]
+        PROG["Programa principal<br/>RoboDK/proyecto_v2.py"]
         RDK["RoboDK<br/>(RUNMODE_SIMULATE)"]
     end
 
@@ -354,23 +354,23 @@ flowchart TD
    ```bash
    pip install robodk
    ```
-2. Abrir la estación en RoboDK: `08_simulaciones_cad/robodk/proyecto.rdk`.
+2. Abrir la estación en RoboDK: `RoboDK/proyecto.rdk`.
 3. Ejecutar el programa principal dentro de RoboDK o desde una primera terminal:
    ```bash
-   python 04_estacion_ensamble_Motoman_Pincher/proyecto_v2.py
+   python RoboDK/proyecto_v2.py
    ```
 4. Seleccionar el robot **Yaskawa Motoman MH6** en el diálogo emergente.
 5. En una segunda terminal, lanzar el HMI local:
    ```bash
-   python 07_hmi_integracion/panel_grap_hmi.py
+   python HMI/panel_grap_hmi.py
    ```
 6. Al finalizar, pulsar **Terminar programa principal** en el HMI y cerrar la ventana.
 
 ---
 
-## 3. HMI local y protocolo de integración (`07_hmi_integracion/`)
+## 3. HMI local y protocolo de integración (`HMI/`)
 
-**Archivo en el repositorio:** `07_hmi_integracion/panel_grap_hmi.py`.
+**Archivo en el repositorio:** `HMI/panel_grap_hmi.py`.
 
 ### 3.1 Estados funcionales comunes
 
@@ -431,7 +431,7 @@ sequenceDiagram
 
 Interfaz desarrollada en `tkinter` con widgets personalizados (`BarraProgresoRedondeada`, `BotonRedondeado`), pulsos de comando de `400 ms` (`PULSO_MS`) y ciclo de actualización cada `150 ms` (`REFRESCO_MS`):
 
-![HMI local de la Estación 3](10_videos_evidencias/img/hmi.png)
+![HMI local de la Estación 3](Images/hmi.png)
 
 | Elemento en pantalla | Tipo | Señal / Parámetro | Función |
 | :--- | :--- | :--- | :--- |
@@ -456,13 +456,13 @@ Interfaz desarrollada en `tkinter` con widgets personalizados (`BarraProgresoRed
 
 ### 4.1 Simulación en RoboDK (`08_simulaciones_cad/robodk/proyecto.rdk`)
 
-1. Cargar `08_simulaciones_cad/robodk/proyecto.rdk`.
+1. Cargar `RoboDK/proyecto.rdk`.
 2. Verificar en el árbol: robot **Yaskawa Motoman MH6**, herramienta `Gripper`, frame `Mesa` (`Home`, `Target 2`, sub-frame `Pieza`) y targets hijos de `Pieza` (`Target izq`, `Target der`, `Target arriba`).
 3. Confirmar modo **Simular** (clic derecho sobre `proyecto_v2` → *Ejecutar en el robot* desmarcado).
 
 ### 4.2 Documentación técnica y verificación mecánica
 
-- **Planos acotados (`08_simulaciones_cad/planos/`):** `[POR COMPLETAR: adjuntar planos técnicos acotados en PDF de Base for T, Base for pipe y Gripper]`.
+- **Planos acotados (`Planos/`):** `[POR COMPLETAR: adjuntar planos técnicos acotados en PDF de Base for T, Base for pipe y Gripper]`.
 - **Verificación dimensional y esfuerzos:** `[POR COMPLETAR: medición real de diámetros de PVC 1/2", tolerancias de encaje, validación experimental de d = 18.0 mm y fuerza de sujeción/inserción del gripper]`.
 
 ### 4.3 Modelos CAD y fabricación física (Impresión 3D)
@@ -471,27 +471,27 @@ Para sustituir la ausencia del robot auxiliar Pincher P3 y garantizar repetibili
 
 | Componente | Función en la Estación 3 | Archivo CAD (`.step`) | Evidencia física |
 | :--- | :--- | :--- | :--- |
-| **Base de la receta (`Base for T`)** | Sostener y alinear la pieza base de la receta (T / unión / codo) durante el encaje de tubos. | `08_simulaciones_cad/cad/Base for T.step` | `08_simulaciones_cad/fotos/resultado_baseT.jpeg` |
-| **Base de los tubos (`Base for pipe`)** | Mantener los tramos de tubo de PVC de 1/2" en posición fija y repetible para la toma (*pick*). | `08_simulaciones_cad/cad/Base for pipe.step` | `08_simulaciones_cad/fotos/resultado_pipe.jpeg` |
-| **Efector final (`Gripper`)** | Sujetar y trasladar los tramos de tubo desde la base de alimentación hasta los targets de ensamble. | `08_simulaciones_cad/cad/Gripper.step` | `08_simulaciones_cad/fotos/resultado_gripper.jpeg` |
+| **Base de la receta (`Base for T`)** | Sostener y alinear la pieza base de la receta (T / unión / codo) durante el encaje de tubos. | `CAD/Base for T.step` | `Images/resultado_baseT.jpeg` |
+| **Base de los tubos (`Base for pipe`)** | Mantener los tramos de tubo de PVC de 1/2" en posición fija y repetible para la toma (*pick*). | `CAD/Base for pipe.step` | `Images.jpeg` |
+| **Efector final (`Gripper`)** | Sujetar y trasladar los tramos de tubo desde la base de alimentación hasta los targets de ensamble. | `CAD/Gripper.step` | `Images/resultado_gripper.jpeg` |
 
 #### Base de la receta (`Base for T.step`)
 
-![Resultado físico de la base de la receta](08_simulaciones_cad/fotos/resultado_baseT.jpeg)
+![Resultado físico de la base de la receta](Images/resultado_baseT.jpeg)
 
 - **Propósito:** Fijar y orientar el accesorio base de la receta sobre la mesa de trabajo para absorber los esfuerzos de inserción axial del Motoman MH6.
 - **Detalles de diseño y fabricación:** `[POR COMPLETAR: dimensiones principales, material de impresión, relleno %, tiempo de impresión y ajuste observado con el accesorio de PVC de 1/2"]`.
 
 #### Base de los tubos (`Base for pipe.step`)
 
-![Resultado físico de la base de los tubos](08_simulaciones_cad/fotos/resultado_pipe.jpeg)
+![Resultado físico de la base de los tubos](Images/resultado_pipe.jpeg)
 
 - **Propósito:** Posicionar los tramos de tubería de PVC de 1/2" en el punto de recogida (`Target 2`), garantizando concentricidad y extracción sin atascos.
 - **Detalles de diseño y fabricación:** `[POR COMPLETAR: dimensiones principales, material de impresión, relleno %, tiempo de impresión y estabilidad observada durante las pruebas]`.
 
 #### Efector final (`Gripper.step`)
 
-![Resultado físico del gripper](08_simulaciones_cad/fotos/resultado_gripper.jpeg)
+![Resultado físico del gripper](Images/resultado_gripper.jpeg)
 
 - **Propósito:** Interfaz mecánica montada en la brida del Yaskawa Motoman MH6 para sujetar y liberar los tramos de tubo durante las rutinas de ensamblaje.
 - **Detalles de diseño y fabricación:** `[POR COMPLETAR: mecanismo de accionamiento/sujeción, acople a la brida del MH6, material, relleno % y desempeño en pruebas de agarre]`.
@@ -542,7 +542,7 @@ Para sustituir la ausencia del robot auxiliar Pincher P3 y garantizar repetibili
   3. Presentación del diseño CAD y los componentes impresos en 3D (`Base for T`, `Base for pipe`, `Gripper`).
   4. Demostración en RoboDK + HMI (`panel_grap_hmi.py`): selección de rutinas, ejecución completa, paro `STOP` en movimiento, recuperación con `HOME`/`RESET` y ajuste en vivo de `d`.
   5. Pruebas en robot real / conclusiones `[POR COMPLETAR]`.
-- **Imágenes ya incluidas en `10_videos_evidencias/img/`:**
+- **Imágenes ya incluidas en `Images/`:**
   - `hmi.png`
   - `frames.png`
   - `robodk_frames_targets.png`
