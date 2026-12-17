@@ -103,9 +103,9 @@ proyecto_linea_pvc_labsir/
 │   │   └── Gripper.step                         # Archivo .step del gripper
 │   ├── planos/                                  # [POR COMPLETAR: planos acotados en PDF]
 │   └── fotos/                                   # Fotos de los soportes impresos en 3D y montaje real
-│       ├── resultado_soporte_1.jpeg             # Resultado físico Modelo 1 (soporte vertical compacto)
-│       ├── resultado_soporte_2.jpeg             # Resultado físico Modelo 2 (soporte vertical con placa panal)
-│       └── resultado_soporte_3.jpeg             # Resultado físico Modelo 3 (soporte horizontal tipo cuna)
+│       ├── resultado_baseT.jpeg                 # Resultado físico base de la receta
+│       ├── resultado_pipe.jpeg                  # Resultado físico base del tubo
+│       └── resultado_gripper.jpeg               # Resultado físico gripper
 ├── 09_pruebas_resultados/                       # Matriz de pruebas, tiempos de ciclo, métricas y comparación manual vs. auto
 │   └── matriz_pruebas.md
 └── 10_videos_evidencias/                        # Capturas HMI/simulaciones y enlace al vídeo final
