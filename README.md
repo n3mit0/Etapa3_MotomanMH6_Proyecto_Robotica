@@ -107,37 +107,30 @@ En consecuencia, este proyecto documenta e implementa exclusivamente la **operac
 > **Nota:** El repositorio conserva la estructura base de carpetas definida para la línea completa de LabSIR; los directorios correspondientes a las Estaciones 1, 2, 4 y Visión Artificial permanecen sin desarrollo al estar fuera del alcance de este equipo.
 
 ```text
-proyecto_linea_pvc_labsir/
+Etapa3_MotomanMH6_Proyecto_Robotica/
 ├── README.md
-├── responsables.md                              # Matriz de responsabilidades y bitácora del equipo
-├── 01_arquitectura_global/                      # Documento técnico global, distribución en planta, seguridad y protocolos
-├── 02_estacion_clasificacion_ABB_Pincher/       # Etapa 1 (fuera de alcance de este equipo)
-├── 03_estacion_orientacion_Epson_Pincher/       # Etapa 2 (fuera de alcance de este equipo)
-├── 04_estacion_ensamble_Motoman_Pincher/        # Etapa 3: Yaskawa Motoman MH6 "El Chambeador" (RoboDK / Python)
+├── RoboDK/                                      # Etapa 3: Yaskawa Motoman MH6 "El Chambeador" (RoboDK / Python) estación virtual RoboDK
+│   ├── proyecto.rdk                             # Archivo de estación RoboDK
+|   ├── proyecto.rdk                             # Primera versión del programa de control del Motoman MH6
 │   └── proyecto_v2.py                           # Programa principal de control del Motoman MH6
-├── 05_estacion_verificacion_ABB_Pincher/        # Etapa 4 (fuera de alcance de este equipo)
-├── 06_vision_artificial/                        # Visión artificial (fuera de alcance de este equipo)
-├── 07_hmi_integracion/                          # HMI local Estación 3 y protocolo de coordinación
+├── HMI/                                         # HMI local Estación 3 y protocolo de coordinación
+|   |── panel_hmi.py                             # Primera version de la interfaz HMI
 │   └── panel_grap_hmi.py                        # Interfaz gráfica en tkinter conectada a RoboDK (Estación 3)
-├── 08_simulaciones_cad/                         # Estación virtual RoboDK, modelos CAD, planos y fotos físicas
-│   ├── robodk/
-│   │   └── proyecto.rdk                         # Archivo de estación RoboDK
-│   ├── cad/                                     # Modelos CAD (.step) del gripper y soportes (fixtures)
-│   │   ├── Base for T.step                      # Archivo .step de la base de la receta
-│   │   ├── Base for pipe.step                   # Archivo .step de la base de los tubos
-│   │   └── Gripper.step                         # Archivo .step del gripper
-│   ├── planos/                                  # [POR COMPLETAR: planos acotados en PDF]
-│   └── fotos/                                   # Fotos de los soportes y gripper impresos en 3D
-│       ├── resultado_baseT.jpeg                 # Resultado físico base de la receta
-│       ├── resultado_pipe.jpeg                  # Resultado físico base del tubo
-│       └── resultado_gripper.jpeg               # Resultado físico gripper
-├── 09_pruebas_resultados/                       # Matriz de pruebas, tiempos de ciclo y métricas de Estación 3
-│   └── matriz_pruebas.md
-└── 10_videos_evidencias/                        # Capturas HMI/simulaciones y enlace al vídeo final
-    └── img/
-        ├── hmi.png                              # Captura de la interfaz HMI local
-        ├── frames.png                           # Vista de sistemas de referencia en RoboDK
-        └── robodk_frames_targets.png            # Árbol de frames y targets en RoboDK
+├── CAD/
+│   ├── Base for T.step/                         # Archivo .step de la base de la receta
+│   ├── Base for pipe.step                       # Archivo .step de la base de los tubos
+│   └── Gripper.step                             # Archivo .step del gripper
+├── Images/                                      # Imágenes
+|   ├── hmi.png                                  # Captura de la interfaz HMI local
+|   ├── frames.png                               # Vista de sistemas de referencia en RoboDK
+|   ├── robodk_frames_targets.png                # Árbol de frames y targets en RoboDK
+│   ├── resultado_baseT.jpeg                     # Resultado físico base de la receta
+│   ├── resultado_pipe.jpeg                      # Resultado físico base del tubo
+|   |── resultado_gripper.jpeg                   # Resultado físico gripper
+|   |── te_icon.png                              # Icono Te (receta 1)
+|   |── codo_icon.png                            # Icono codo (receta 2)
+│   └── union_icon.png                           # Icono union (receta 3)
+
 ```
 
 ---
