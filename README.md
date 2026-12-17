@@ -126,12 +126,12 @@ Las demás estaciones de la línea global (Estaciones 1, 2, 4 y Visión Artifici
 
 ### Felipe Vargas
 
-- **Nombre completo:** `[POR COMPLETAR]`
-- **Carrera:** `[POR COMPLETAR]`
-- **Correo institucional:** `[POR COMPLETAR]`
-- **Usuario de GitHub:** `[POR COMPLETAR]`
-- **Rol en el equipo:** `[POR COMPLETAR]`
-- **Intereses:** `[POR COMPLETAR]`
+- **Nombre completo:** Luis Felipe Vargas Bernal
+- **Carrera:** Ingeniería Mecatrónica
+- **Correo institucional:** luvargasbe@unal.edu.co
+- **Usuario de GitHub:** felipeVargas18
+- **Rol en el equipo:** Control y operación del manipulador
+- **Intereses:** Control, sensores y actuadores, automatización, robótica industrial, electrónica
 - **Descripción breve:**  
   `[POR COMPLETAR]`
 
