@@ -188,7 +188,7 @@ flowchart LR
 ### 2.1 Equipos y alcance implementado
 
 - **Robot principal:** Yaskawa Motoman MH6 `"El Chambeador"` (simulado en RoboDK).
-- **Controlador físico (despliegue real):** `[POR COMPLETAR: modelo exacto de controlador Yaskawa en LabSIR, ej. DX100/FS100]`.
+- **Controlador físico (despliegue real):** `Modelo DX100`.
 - **Robot auxiliar previsto:** PhantomX Pincher X100 (`P3`) — **no integrado** por falta de respuesta del equipo responsable; la sujeción de la pieza base y de los tubos se resuelve mediante *fixtures* fijos impresos en 3D.
 - **Herramienta (efector final):** `Gripper` (definido en código como `NOMBRE_TOOL = "Gripper"`, con respaldo automático a la herramienta vinculada al robot; en simulación utiliza `tool.AttachClosest()` para agarre y `tool.DetachAll(frame)` para liberación).
 - **Software:** RoboDK y Python 3.10+ (`robodk`, `tkinter`).
