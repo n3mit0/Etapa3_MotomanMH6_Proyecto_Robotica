@@ -7,7 +7,7 @@
 
 <h3>Curso de Robótica Industrial 2026-II · LabSIR</h3>
 
-<h1>Clasificación y Ensamblaje Colaborativo de Tuberías de PVC</h1>
+<h1>Estación 3: Ensamblaje Automatizado de Tuberías de PVC con Yaskawa Motoman MH6</h1>
 
 <h2>Profesores: <br>Pedro Fabián Cárdenas Herrera <br> Manuel Felipe Carranza Montenegro</h2>
 
@@ -19,35 +19,32 @@
 
 <p>
   <img alt="Yaskawa" src="https://img.shields.io/badge/Yaskawa-Motoman%20MH6-FFE500?logo=Yaskawa&logoColor=black">
+  <img alt="RoboDK" src="https://img.shields.io/badge/Simulación-RoboDK-0078D7">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white">
 </p>
 </div>
 
 ---
 
-## Descripción
+## Descripción y alcance del proyecto
 
-Este repositorio documenta el proyecto de la línea de producción automatizada del laboratorio **LabSIR** (Universidad Nacional de Colombia), conformada por **cuatro estaciones interdependientes** que clasifican, orientan, ensamblan (sin adhesivos) y verifican accesorios y tubería de **PVC de 1/2"** según una receta.
+Este repositorio constituye el informe técnico y la documentación completa del desarrollo de la **Estación 3 (Ensamblaje)** de la línea de producción automatizada del laboratorio **LabSIR** (Universidad Nacional de Colombia), orientada al ensamblaje desmontable (sin adhesivos) de accesorios y tubería comercial de **PVC de 1/2"** según receta.
 
-La línea opera en dos modos:
+### Alcance específico y limitación de integración
 
-- **Modo C (Clasificación y distribución):** identifica, orienta, transfiere y clasifica las piezas sin inserción.
-- **Modo E (Clasificación y ensamblaje):** clasifica, orienta, ensambla por presión controlada y verifica el subconjunto.
+Originalmente, la Estación 3 estaba planteada como una celda coordinada entre el manipulador industrial **Yaskawa Motoman MH6 ("El Chambeador")** y el robot auxiliar **PhantomX Pincher X100 (P3)**. Sin embargo, **no fue posible integrar el robot auxiliar PhantomX Pincher P3** debido a la falta de respuesta y comunicación por parte del equipo responsable de dicho subsistema.
 
-| Etapa | Robot industrial | Robot auxiliar | Software | Función |
-| :---: | :--- | :--- | :--- | :--- |
-| 1 | ABB IRB 140 "Caín" | PhantomX Pincher P1 | RobotStudio (RAPID) | Identificación, preseparación y clasificación |
-| 2 | Epson T3 401S "Junior" | PhantomX Pincher P2 | EPSON RC+ (SPEL+) | Selección, orientación y alimentación del útil |
-| 3 | Yaskawa Motoman MH6 "El Chambeador" | PhantomX Pincher P3 *(no integrado)* | RoboDK (Python) | Sujeción guiada e inserción controlada |
-| 4 | ABB IRB 140 "Abel" | PhantomX Pincher P4 | RobotStudio (RAPID) | Inspección, aceptación y distribución final |
+En consecuencia, este proyecto documenta e implementa exclusivamente la **operación autónoma del Yaskawa Motoman MH6** dentro de la Estación 3, asumiendo puestos fijos de alimentación y posicionamiento mediante soportes (*fixtures*) diseñados en CAD e impresos en 3D. Las demás estaciones de la línea global (Estaciones 1, 2, 4 y Visión Artificial) corresponden a otros equipos del curso y se referencian únicamente como contexto de integración.
 
 ---
 
-## Objetivos del repositorio
+## Objetivos
 
-- Organizar el desarrollo del proyecto de la línea de producción por estaciones.
-- Documentar procedimientos, código, simulaciones, pruebas y evidencias.
-- Presentar formalmente a los integrantes del equipo y su aporte.
-- Mantener una estructura clara y ordenada para la evaluación.
+- Diseñar, programar y simular la lógica de control *Pick & Place* y ensamblaje de la **Estación 3** para el robot **Yaskawa Motoman MH6** en RoboDK (Python).
+- Implementar una arquitectura de entradas/salidas digitales (E/S) con abstracción entre entorno simulado y controlador real, incluyendo manejo seguro de paro (`STOP`), recuperación (`HOME`) y reinicio (`RESET`).
+- Desarrollar una interfaz humano-máquina (**HMI local**) en `tkinter` conectada en tiempo real con RoboDK para selección de rutinas, monitoreo de estados, ajuste de profundidad de encaje (`d`) y registro de eventos.
+- Diseñar en CAD y fabricar mediante impresión 3D el efector final (`Gripper`) y los soportes (*fixtures*) requeridos para la sujeción repetible de tubería y accesorios de PVC de 1/2".
+- Documentar procedimientos, pruebas, evidencias y arquitectura de coordinación preparada para una futura integración con las demás estaciones de la línea LabSIR.
 
 ---
 
@@ -79,170 +76,185 @@ La línea opera en dos modos:
 
 ---
 
+### Issac Jordan
+
+- **Nombre completo:** `[POR COMPLETAR]`
+- **Carrera:** `[POR COMPLETAR]`
+- **Correo institucional:** `[POR COMPLETAR]`
+- **Usuario de GitHub:** `[POR COMPLETAR]`
+- **Rol en el equipo:** `[POR COMPLETAR]`
+- **Intereses:** `[POR COMPLETAR]`
+- **Descripción breve:**  
+  `[POR COMPLETAR]`
+
+---
+
+### Felipe Vargas
+
+- **Nombre completo:** `[POR COMPLETAR]`
+- **Carrera:** `[POR COMPLETAR]`
+- **Correo institucional:** `[POR COMPLETAR]`
+- **Usuario de GitHub:** `[POR COMPLETAR]`
+- **Rol en el equipo:** `[POR COMPLETAR]`
+- **Intereses:** `[POR COMPLETAR]`
+- **Descripción breve:**  
+  `[POR COMPLETAR]`
+
+---
+
 ## Estructura del repositorio
+
+> **Nota:** El repositorio conserva la estructura base de carpetas definida para la línea completa de LabSIR; los directorios correspondientes a las Estaciones 1, 2, 4 y Visión Artificial permanecen sin desarrollo al estar fuera del alcance de este equipo.
 
 ```text
 proyecto_linea_pvc_labsir/
 ├── README.md
 ├── responsables.md                              # Matriz de responsabilidades y bitácora del equipo
 ├── 01_arquitectura_global/                      # Documento técnico global, distribución en planta, seguridad y protocolos
-├── 02_estacion_clasificacion_ABB_Pincher/       # Etapa 1: ABB IRB 140 "Caín" + Pincher P1 (RobotStudio / RAPID)
-├── 03_estacion_orientacion_Epson_Pincher/       # Etapa 2: Epson T3 401S "Junior" + Pincher P2 (EPSON RC+ / SPEL+)
-├── 04_estacion_ensamble_Motoman_Pincher/        # Etapa 3: Yaskawa Motoman MH6 "El Chambeador" + Pincher P3 (RoboDK / Python)
+├── 02_estacion_clasificacion_ABB_Pincher/       # Etapa 1 (fuera de alcance de este equipo)
+├── 03_estacion_orientacion_Epson_Pincher/       # Etapa 2 (fuera de alcance de este equipo)
+├── 04_estacion_ensamble_Motoman_Pincher/        # Etapa 3: Yaskawa Motoman MH6 "El Chambeador" (RoboDK / Python)
 │   └── proyecto_v2.py                           # Programa principal de control del Motoman MH6
-├── 05_estacion_verificacion_ABB_Pincher/        # Etapa 4: ABB IRB 140 "Abel" + Pincher P4 (RobotStudio / RAPID)
-├── 06_vision_artificial/                        # Dataset, calibración, algoritmo de clasificación e inspección
-├── 07_hmi_integracion/                          # HMI común de línea, HMI local Estación 3 y protocolo de coordinación
+├── 05_estacion_verificacion_ABB_Pincher/        # Etapa 4 (fuera de alcance de este equipo)
+├── 06_vision_artificial/                        # Visión artificial (fuera de alcance de este equipo)
+├── 07_hmi_integracion/                          # HMI local Estación 3 y protocolo de coordinación
 │   └── panel_grap_hmi.py                        # Interfaz gráfica en tkinter conectada a RoboDK (Estación 3)
-├── 08_simulaciones_cad/                         # Estaciones virtuales (RobotStudio, RoboDK, EPSON RC+), CAD y planos
+├── 08_simulaciones_cad/                         # Estación virtual RoboDK, modelos CAD, planos y fotos físicas
 │   ├── robodk/
 │   │   └── proyecto.rdk                         # Archivo de estación RoboDK
-│   ├── cad/                                     # Modelos CAD (STEP/SLDPRT/STL) de grippers y soportes (fixtures)
+│   ├── cad/                                     # Modelos CAD (.step) del gripper y soportes (fixtures)
 │   │   ├── Base for T.step                      # Archivo .step de la base de la receta
 │   │   ├── Base for pipe.step                   # Archivo .step de la base de los tubos
 │   │   └── Gripper.step                         # Archivo .step del gripper
 │   ├── planos/                                  # [POR COMPLETAR: planos acotados en PDF]
-│   └── fotos/                                   # Fotos de los soportes impresos en 3D y montaje real
+│   └── fotos/                                   # Fotos de los soportes y gripper impresos en 3D
 │       ├── resultado_baseT.jpeg                 # Resultado físico base de la receta
 │       ├── resultado_pipe.jpeg                  # Resultado físico base del tubo
 │       └── resultado_gripper.jpeg               # Resultado físico gripper
-├── 09_pruebas_resultados/                       # Matriz de pruebas, tiempos de ciclo, métricas y comparación manual vs. auto
+├── 09_pruebas_resultados/                       # Matriz de pruebas, tiempos de ciclo y métricas de Estación 3
 │   └── matriz_pruebas.md
 └── 10_videos_evidencias/                        # Capturas HMI/simulaciones y enlace al vídeo final
     └── img/
-        ├── hmi.png
-        ├── frames.png
-        └── robodk_frames_targets.png            # Arbol de frames y targets
+        ├── hmi.png                              # Captura de la interfaz HMI local
+        ├── frames.png                           # Vista de sistemas de referencia en RoboDK
+        └── robodk_frames_targets.png            # Árbol de frames y targets en RoboDK
 ```
 
 ---
 
-## 1. Arquitectura global (`01_arquitectura_global/`)
+## 1. Contexto de arquitectura global y seguridad (`01_arquitectura_global/`)
 
-### 1.1 Modos de operación y recetas de la línea
+### 1.1 Modos de operación y recetas de la línea LabSIR
 
-La línea admite dos modos de funcionamiento sobre accesorios comerciales de **PVC de 1/2"** (tubos rectos, uniones, codos de 90° y tees), con uniones desmontables sin adhesivos:
+La línea global está concebida para operar sobre accesorios comerciales de **PVC de 1/2"** (tubos rectos, uniones, codos de 90° y tees) mediante uniones desmontables sin adhesivos, bajo dos modos generales:
+
 - **Modo C (Clasificación y distribución):** identifica, orienta, transfiere y clasifica las piezas sin inserción.
 - **Modo E (Clasificación y ensamblaje):** clasifica, orienta, ensambla por presión controlada y verifica el subconjunto según receta.
 
-| Código | Resultado | Criterio de finalización |
-| :---: | :--- | :--- |
-| `C0` | Lote de accesorios clasificados | Codos, uniones, tees y tubos identificados, orientados y distribuidos en sus contenedores con conteo registrado. |
-| `E1` | Ensamble lineal | Dos tramos cortos de tubo montados en extremos opuestos de una unión recta. |
-| `E2` | Ensamble en L | Dos tramos montados en un codo con la orientación especificada por la receta. |
-| `E3` | Ensamble en T | Dos o tres tramos montados en una conexión T, según el útil definido. |
+La **Estación 3** participa directamente en las recetas del **Modo E**:
 
-### 1.2 Asignación de robots y flujo completo de la línea
+| Código | Resultado | Criterio de finalización | Cobertura en Estación 3 |
+| :---: | :--- | :--- | :---: |
+| `C0` | Lote de accesorios clasificados | Accesorios identificados, orientados y distribuidos sin inserción. | No aplica (Estaciones 1, 2 y 4) |
+| `E1` | Ensamble lineal | Dos tramos cortos de tubo montados en extremos opuestos de una unión recta. | **Rutina 2** (`proyecto_v2.py`) |
+| `E2` | Ensamble en L | Dos tramos montados en un codo con la orientación especificada por la receta. | **Rutina 3** (`proyecto_v2.py`) |
+| `E3` | Ensamble en T | Dos o tres tramos montados en una conexión T, según el útil definido. | **Rutina 1** (`proyecto_v2.py`) |
 
-| Etapa | Robot industrial | Robot auxiliar | Software | Función conjunta |
-| :---: | :--- | :--- | :--- | :--- |
-| 1 | ABB IRB 140 `"Caín"` | Pincher X100 - P1 | RobotStudio (RAPID) | Identificación, preseparación y clasificación de accesorios. |
-| 2 | Epson T3 401S `"Junior"` | Pincher X100 - P2 | EPSON RC+ (SPEL+) | Selección, orientación y alimentación del útil de preparación. |
-| 3 | Yaskawa Motoman MH6 `"El Chambeador"` | Pincher X100 - P3 *(no integrado)* | RoboDK (Python) | Sujeción guiada por útil e inserción controlada de componentes. |
-| 4 | ABB IRB 140 `"Abel"` | Pincher X100 - P4 | RobotStudio (RAPID) | Inspección, decisión de aceptación y distribución final. |
+### 1.2 Ubicación de la Estación 3 en el flujo de la línea
+
+| Etapa | Robot industrial | Robot auxiliar | Software | Función | Estado en este repositorio |
+| :---: | :--- | :--- | :--- | :--- | :---: |
+| 1 | ABB IRB 140 `"Caín"` | Pincher X100 - P1 | RobotStudio (RAPID) | Identificación, preseparación y clasificación | Fuera de alcance |
+| 2 | Epson T3 401S `"Junior"` | Pincher X100 - P2 | EPSON RC+ (SPEL+) | Selección, orientación y alimentación del útil | Fuera de alcance |
+| **3** | **Yaskawa Motoman MH6 `"El Chambeador"`** | **Pincher X100 - P3 *(no integrado)*** | **RoboDK (Python)** | **Sujeción guiada por útil e inserción controlada** | **Implementado (solo MH6)** |
+| 4 | ABB IRB 140 `"Abel"` | Pincher X100 - P4 | RobotStudio (RAPID) | Inspección, aceptación y distribución final | Fuera de alcance |
 
 ```mermaid
 flowchart LR
-    E1["Estación 1: ABB Caín + P1<br/>Clasificación por visión<br/>[POR COMPLETAR]"] --> E2["Estación 2: Epson Junior + P2<br/>Orientación por receta<br/>[POR COMPLETAR]"]
-    E2 --> E3["Estación 3: Yaskawa Motoman MH6<br/>Ensamble con ventosas (sin Pincher P3)<br/>[Implementado en RoboDK]"]
-    E3 --> E4["Estación 4: ABB Abel + P4<br/>Inspección y entrega<br/>[POR COMPLETAR]"]
+    E1["Estación 1: ABB Caín + P1<br/>(Otro equipo)"] -.-> E2["Estación 2: Epson Junior + P2<br/>(Otro equipo)"]
+    E2 -.-> E3["Estación 3: Yaskawa Motoman MH6<br/>Ensamble con Gripper (sin Pincher P3)<br/>[IMPLEMENTADO EN ESTE REPOSITORIO]"]
+    E3 -.-> E4["Estación 4: ABB Abel + P4<br/>(Otro equipo)"]
 ```
 
-### 1.3 Distribución en planta y seguridad de la línea
+### 1.3 Distribución de celda y seguridad
 
-- **Distribución en planta:** `[POR COMPLETAR: insertar plano/esquema de la celda LabSIR, dimensiones de mesas, zonas de intercambio y mecanismo de transferencia física entre estaciones]`.
-- **Evaluación de riesgos y permisos:** `[POR COMPLETAR: evaluación de riesgos, resguardos, cortinas/interbloqueos y procedimiento de puesta en marcha, parada y recuperación en LabSIR]`.
+- **Distribución física de la Estación 3:** `[POR COMPLETAR: insertar esquema/plano de la mesa del Motoman MH6 en LabSIR, ubicación de la base de tubos, base de receta y zona de alcance del robot]`.
+- **Evaluación de riesgos y permisos:** `[POR COMPLETAR: evaluación de riesgos, resguardos, interbloqueos y procedimiento de puesta en marcha, parada y recuperación en LabSIR]`.
 
 > **ADVERTENCIA CRÍTICA DE SEGURIDAD:**
-> 1. La expresión *"ensamblaje colaborativo"* **no** implica certificación de robot colaborativo ni operación segura por contacto humano. Debe garantizarse exclusión mutua o separación de movimientos en zonas compartidas.
-> 2. El botón **STOP** por software en el HMI (`panel_grap_hmi.py`) y la señal `DI_STOP` en Python **NO reemplazan el paro de emergencia físico (E-Stop cableado)** del controlador del robot.
-> 3. En operación real (LabSIR): ejecutar primeras pruebas en modo **TEACH** a velocidad reducida (`<= 250 mm/s`) con hombre muerto (*deadman switch*) activo y supervisión docente.
+> 1. El robot **Yaskawa Motoman MH6** es un manipulador industrial estándar y **no** cuenta con certificación colaborativa para contacto humano. Debe mantenerse el área de trabajo despejada durante cualquier prueba física.
+> 2. El botón **STOP** por software en el HMI (`panel_grap_hmi.py`) y la señal `DI_STOP` en Python **NO reemplazan el paro de emergencia físico (E-Stop cableado)** del controlador Yaskawa.
+> 3. En operación real (LabSIR): ejecutar las primeras pruebas en modo **TEACH** a velocidad reducida (`<= 250 mm/s`) con hombre muerto (*deadman switch*) activo y supervisión docente.
 
 ---
 
-## 2. Estación 1 — Clasificación (`02_estacion_clasificacion_ABB_Pincher/`)
+## 2. Estación 3 — Ensamble con Yaskawa Motoman MH6 (`04_estacion_ensamble_Motoman_Pincher/`)
 
-- **Equipos:** ABB IRB 140 `"Caín"` + PhantomX Pincher X100 (`P1`).
-- **Software y lenguaje:** RobotStudio (`RAPID`) + control de Pincher `[POR COMPLETAR]`.
-- **Secuencia y calibración:** `[POR COMPLETAR: frames, trayectorias, interacción con visión artificial y manejo de fallas]`.
-- **Archivos de código:** `[POR COMPLETAR: listar archivos .mod / scripts de P1]`.
+**Archivo principal:** `04_estacion_ensamble_Motoman_Pincher/proyecto_v2.py`.
 
----
-
-## 3. Estación 2 — Orientación (`03_estacion_orientacion_Epson_Pincher/`)
-
-- **Equipos:** Epson T3 401S `"Junior"` + PhantomX Pincher X100 (`P2`).
-- **Software y lenguaje:** EPSON RC+ (`SPEL+`) + control de Pincher `[POR COMPLETAR]`.
-- **Secuencia y fixture de orientación:** `[POR COMPLETAR: preparación de kits por receta, señal KIT_LISTO y manejo de fallas]`.
-- **Archivos de código:** `[POR COMPLETAR: listar archivos .prg / scripts de P2]`.
-
----
-
-## 4. Estación 3 — Ensamble (`04_estacion_ensamble_Motoman_Pincher/`)
-
-**Archivos en el repositorio:** `04_estacion_ensamble_Motoman_Pincher/proyecto_v2.py`.
-
-### 4.1 Equipos y alcance implementado
+### 2.1 Equipos y alcance implementado
 
 - **Robot principal:** Yaskawa Motoman MH6 `"El Chambeador"` (simulado en RoboDK).
 - **Controlador físico (despliegue real):** `[POR COMPLETAR: modelo exacto de controlador Yaskawa en LabSIR, ej. DX100/FS100]`.
-- **Robot auxiliar previsto:** PhantomX Pincher X100 (`P3`) *(no integrado por falta de comunicación con el equipo responsable; puesto de pieza asumido fijo en el fixture)*.
-- **Herramienta (efector final):** Gripper de ventosas identificado en RoboDK como `Ventosas` (`tool.AttachClosest()` para agarre y `tool.DetachAll(frame)` para liberación).
-- **Software:** RoboDK, Python 3.10+ (`robodk`, `tkinter`).
+- **Robot auxiliar previsto:** PhantomX Pincher X100 (`P3`) — **no integrado** por falta de respuesta del equipo responsable; la sujeción de la pieza base y de los tubos se resuelve mediante *fixtures* fijos impresos en 3D.
+- **Herramienta (efector final):** `Gripper` (definido en código como `NOMBRE_TOOL = "Gripper"`, con respaldo automático a la herramienta vinculada al robot; en simulación utiliza `tool.AttachClosest()` para agarre y `tool.DetachAll(frame)` para liberación).
+- **Software:** RoboDK y Python 3.10+ (`robodk`, `tkinter`).
 
-### 4.2 Rutinas implementadas en `proyecto_v2.py`
+### 2.2 Rutinas implementadas en `proyecto_v2.py`
 
-La estación ejecuta la toma (*pick*) de piezas desde un punto fijo y su inserción/encaje (*place*) sobre la pieza base según la combinación binaria de `R2 R1`:
+La estación ejecuta la toma (*pick*) de tubos desde un puesto fijo (`Target 2`) y su inserción/encaje (*place*) sobre la pieza base según la combinación binaria de `R2 R1` enviada desde las entradas digitales o desde el HMI:
 
 | Código (`R2 R1`) | Valor `rutina = R1 \| (R2 << 1)` | Nombre en código (`NOMBRES_RUTINAS`) | Receta global asociada | Comportamiento **real** en `proyecto_v2.py` |
 | :---: | :---: | :--- | :---: | :--- |
 | `0 0` | `0` | Ninguna | — | `START` se ignora y se registra aviso en el log. |
-| `0 1` | `1` | T y dos tubos | `E3` | Coloca pieza en `Target izq`, luego en `Target der` y regresa a `Home`. |
-| `1 0` | `2` | Unión | `E1` | Coloca pieza en `Target arriba` y regresa a `Home` *(las líneas de `izq`/`der` están comentadas en el código)*. |
-| `1 1` | `3` | Codo con ajuste a la izquierda | `E2` | Coloca pieza en `Target izq` y regresa a `Home`. |
+| `0 1` | `1` | T y dos tubos | `E3` | Coloca tubo en `Target izq`, luego en `Target der` y regresa a `Home`. |
+| `1 0` | `2` | Unión | `E1` | Coloca tubo en `Target arriba` y regresa a `Home` *(las líneas de `izq`/`der` están comentadas en el código)*. |
+| `1 1` | `3` | Codo con ajuste a la izquierda | `E2` | Coloca tubo en `Target izq` y regresa a `Home`. |
 
-### 4.3 Sistemas de referencia (Frames y Targets) y parámetros
+### 2.3 Sistemas de referencia (Frames y Targets) y parámetros
 
-![Frames de la Estación 3](Images/frames.png)
+![Sistemas de referencia (Frames) de la Estación 3](10_videos_evidencias/img/frames.png)
 
-Para evitar ambigüedad (existe otro `Target 2` dentro de `Pieza`), el programa busca cada target **únicamente entre los hijos directos** de su frame padre:
+![Árbol de frames y targets en RoboDK](10_videos_evidencias/img/robodk_frames_targets.png)
+
+Para evitar ambigüedad de nombres en la estación (existe otro `Target 2` dentro del sub-frame `Pieza`), la función `get_target_en_frame()` busca cada target **únicamente entre los hijos directos** de su frame padre:
 
 | Frame padre | Ítem | Tipo | Función en la estación |
 | :--- | :--- | :--- | :--- |
 | Estación | `Mesa` | Frame | Marco de referencia principal (`robot.setPoseFrame(frame)`). |
 | `Mesa` | `Home` | Target | Posición segura de reposo y tránsito entre operaciones. |
-| `Mesa` | `Target 2` | Target | Punto de aproximación para agarre de material. |
-| `Mesa` | `Pieza` | Frame | Sub-frame hijo directo de `Mesa` con los destinos de ensamble. |
+| `Mesa` | `Target 2` | Target | Punto de aproximación para agarre de tubo desde la base de alimentación. |
+| `Mesa` | `Pieza` | Frame | Sub-frame hijo directo de `Mesa` con los destinos de ensamble sobre la receta. |
 | `Pieza` | `Target izq` | Target | Destino de encaje izquierdo (rutinas 1 y 3). |
 | `Pieza` | `Target der` | Target | Destino de encaje derecho (rutina 1). |
 | `Pieza` | `Target arriba` | Target | Destino de encaje superior (rutina 2). |
 
-**Parámetros de movimiento (`proyecto_v2.py`):**
-- Desplazamientos relativos sobre el **eje Z de la herramienta (`Ventosas`)**:
-  - Bajada para agarre: `Z_AGARRE = +50.0 mm` (y subida `-50.0 mm`).
+**Parámetros de movimiento configurados en `proyecto_v2.py`:**
+- Desplazamientos lineales relativos sobre el **eje Z de la herramienta (`Gripper`)**:
+  - Bajada para agarre: `Z_AGARRE = +40.0 mm` (y subida `-40.0 mm`).
   - Levantamiento/retirada: `Z_LEVANTAR = -200.0 mm`.
   - Encaje: `200.0 + d` mm, con `D_INICIAL = 18.0 mm` (modificable en vivo desde el HMI mediante `HMI_D`).
-- Velocidad lineal: `300 mm/s` | Blending/rounding: `5 mm`.
-- Vigilancia de paro en movimiento: `STOP_EN_MOVIMIENTO = True` (usa movimientos no bloqueantes `blocking=False` + `robot.Busy()` + `robot.Stop()`).
+- Velocidad lineal: `VELOCIDAD_MM_S = 300 mm/s` | Blending/rounding: `ROUNDING_MM = 5 mm`.
+- Vigilancia de paro en movimiento: `STOP_EN_MOVIMIENTO = True` (emplea movimientos no bloqueantes `blocking=False` + sondeo con `robot.Busy()` + frenado inmediato con `robot.Stop()`).
 
-### 4.4 Arquitectura y simulación de E/S (Simulación vs. Robot real)
+### 2.4 Arquitectura y simulación de E/S (Simulación vs. Robot real)
 
-El código selecciona automáticamente el modo mediante `RDK.RunMode() == RUNMODE_SIMULATE`:
-- **En simulación:** `leer_di()` lee `RDK.getParam("DI_<nombre>")`; `escribir_do()` escribe `robot.setDO()` y `RDK.setParam("DO_<nombre>", bit)`.
-- **En robot real:** usa directamente `robot.getDI()` y `robot.setDO()`.
-- **Conversión segura (`a_bit`):** convierte texto (`""`, `"0"`, `"1"`, `"1.0"`) a número antes de evaluar, evitando que `"0"` se evalúe como verdadero en Python.
+El controlador selecciona automáticamente el modo de E/S evaluando `RDK.RunMode() == RUNMODE_SIMULATE`:
+- **En simulación:** `leer_di()` lee `RDK.getParam("DI_<nombre>")`; `escribir_do()` actualiza `robot.setDO()` y refleja el valor en `RDK.setParam("DO_<nombre>", bit)`.
+- **En robot real:** opera directamente mediante `robot.getDI()` y `robot.setDO()`.
+- **Conversión segura (`a_bit`):** convierte cadenas (`""`, `"0"`, `"0.0"`, `"1"`, `"1.0"`) a `0` o `1` numérico, evitando el error de Python de evaluar la cadena `"0"` como verdadera.
 
 ```mermaid
 flowchart LR
     subgraph PC["PC de Operación / Simulación"]
-        HMI["HMI externo<br/>07_hmi_integracion/panel_grap_hmi.py"]
+        HMI["HMI local<br/>07_hmi_integracion/panel_grap_hmi.py"]
         PARAMS["Parámetros de estación RoboDK<br/>DI_* / DO_* / HMI_*"]
         PROG["Programa principal<br/>04_estacion_ensamble_Motoman_Pincher/proyecto_v2.py"]
         RDK["RoboDK<br/>(RUNMODE_SIMULATE)"]
     end
 
     subgraph SIM["Entorno Simulado"]
-        ROB_SIM["Yaskawa Motoman MH6<br/>+ Tool Ventosas"]
+        ROB_SIM["Yaskawa Motoman MH6<br/>+ Tool Gripper"]
     end
 
     subgraph REAL["Entorno Real (RUNMODE != SIMULATE)"]
@@ -259,7 +271,7 @@ flowchart LR
     CTRL -.-> ROB_REAL
 ```
 
-| Señal | Tipo | N.º controlador (ejemplo) | Parámetro simulación | Comportamiento | Descripción |
+| Señal | Tipo | N.º controlador (configurado) | Parámetro simulación | Comportamiento | Descripción |
 | :--- | :--- | :---: | :--- | :--- | :--- |
 | `START` | Entrada | 1 | `DI_START` | Flanco (`0→1`) | Inicia rutina seleccionada si el robot está parado y sin paro activo. |
 | `STOP` | Entrada | 2 | `DI_STOP` | Nivel (interrupción) | Frena el robot (`robot.Stop()`), corta rutina y enclava `paro_activo`. |
@@ -274,7 +286,7 @@ flowchart LR
 | `FAULT` | Salida | 5 | `DO_FAULT` | Nivel | Paro de emergencia activo / requiere `RESET`. |
 | `DONE` | Salida | 6 | `DO_DONE` | Nivel | Rutina terminada correctamente. |
 
-### 4.5 Diagramas de flujo y manejo de fallas (Implementado)
+### 2.5 Diagramas de flujo y manejo de fallas
 
 #### Flujo del programa principal (`proyecto_v2.py`)
 ```mermaid
@@ -307,9 +319,9 @@ flowchart TD
 flowchart TD
     A(["Inicio colocar_pieza(destino)"]) --> B["MoveJ Home"]
     B --> C["MoveJ Target 2 (agarre)"]
-    C --> D["MoveL Tool Z +50 mm"]
+    C --> D["MoveL Tool Z +40 mm"]
     D --> E["agarrar: WAIT=1, pausa 0.5s, AttachClosest, WAIT=0"]
-    E --> F["MoveL Tool Z -50 mm"]
+    E --> F["MoveL Tool Z -40 mm"]
     F --> G["levantar: MoveL Tool Z -200 mm"]
     G --> H["MoveJ Home"]
     H --> I["MoveJ destino (izq / der / arriba)"]
@@ -326,7 +338,7 @@ flowchart TD
     BUSY -- Sí --> CHK{"¿DI_STOP == 1?"}
     CHK -- No --> P["pause 0.02s"] --> BUSY
     CHK -- Sí --> EX["robot.Stop + raise ParoSolicitado"]
-    EX --> ACT["paro_activo = True<br/>RUN=0, READY=0, IDLE=0, FAULT=1, WAIT=1<br/>Nota: NO ejecuta DetachAll -> vacío se mantiene"]
+    EX --> ACT["paro_activo = True<br/>RUN=0, READY=0, IDLE=0, FAULT=1, WAIT=1<br/>Nota: NO ejecuta DetachAll -> la pieza no se suelta"]
     ACT --> LIB["Operador libera botón STOP"]
     LIB --> REC{"¿Recuperación?"}
     REC -- HOME --> H["MoveJ Home<br/>Al terminar sigue FAULT=1 hasta RESET"] --> REC
@@ -334,7 +346,7 @@ flowchart TD
     RES --> LISTO(["Listo para nuevo START"])
 ```
 
-### 4.6 Instrucciones de ejecución (Estación 3)
+### 2.6 Instrucciones de ejecución (Estación 3)
 
 **Requisitos:** Python 3.10+ (usa `match/case`), RoboDK instalado y paquete `robodk`.
 
@@ -342,7 +354,7 @@ flowchart TD
    ```bash
    pip install robodk
    ```
-2. Abrir la estación en RoboDK (`08_simulaciones_cad/robodk/[NOMBRE_ESTACION].rdk`).
+2. Abrir la estación en RoboDK: `08_simulaciones_cad/robodk/proyecto.rdk`.
 3. Ejecutar el programa principal dentro de RoboDK o desde una primera terminal:
    ```bash
    python 04_estacion_ensamble_Motoman_Pincher/proyecto_v2.py
@@ -356,44 +368,24 @@ flowchart TD
 
 ---
 
-## 5. Estación 4 — Verificación (`05_estacion_verificacion_ABB_Pincher/`)
+## 3. HMI local y protocolo de integración (`07_hmi_integracion/`)
 
-- **Equipos:** ABB IRB 140 `"Abel"` + PhantomX Pincher X100 (`P4`).
-- **Software y lenguaje:** RobotStudio (`RAPID`) + control de Pincher `[POR COMPLETAR]`.
-- **Inspección y criterios de decisión (`APROBADO` / `RECHAZADO` / `REPROCESO`):** `[POR COMPLETAR]`.
-- **Archivos de código:** `[POR COMPLETAR: listar archivos .mod / scripts de P4]`.
+**Archivo en el repositorio:** `07_hmi_integracion/panel_grap_hmi.py`.
 
----
+### 3.1 Estados funcionales comunes
 
-## 6. Visión artificial (`06_vision_artificial/`)
-
-- **Cámara, iluminación y calibración imagen-estación:** `[POR COMPLETAR]`.
-- **Algoritmo de detección, segmentación y clasificación (codo, unión, tee):** `[POR COMPLETAR]`.
-- **Inspección final en Estación 4:** `[POR COMPLETAR]`.
-- **Dataset, métricas de desempeño y ejemplos de aciertos/errores:** `[POR COMPLETAR]`.
-
----
-
-## 7. HMI e integración (`07_hmi_integracion/`)
-
-**Archivos en el repositorio:** `07_hmi_integracion/panel_grap_hmi.py`.
-
-### 7.1 HMI común de la línea (Integración global)
-
-- **Plataforma y pantallas globales (4 estaciones, contadores, alarmas y receta global):** `[POR COMPLETAR: documentar HMI común de línea cuando se integren las 4 estaciones]`.
-
-### 7.2 Estados funcionales comunes (Requisitos Sección 6 vs. Implementación Estación 3)
-
-| Estado del curso | Salida en código | Comportamiento actual en `proyecto_v2.py` | Correspondencia |
+| Estado | Salida en código | Comportamiento actual en `proyecto_v2.py` | Correspondencia |
 | :--- | :--- | :--- | :--- |
 | `IDLE` | `DO_IDLE` | `1` al iniciar, al terminar sin paro, tras `RESET` y al cerrar. `0` durante movimiento o paro. | **Cumple**. |
 | `READY` | `DO_READY` | `1` solo cuando el robot está parado y sin `paro_activo`. `0` durante `RUN` o tras `STOP`. | **Cumple**. |
 | `RUN` | `DO_RUN` | `1` mientras ejecuta rutina o movimiento `HOME`. `0` al finalizar o ante `STOP`. | **Cumple**. |
-| `WAIT` | `DO_WAIT` | `1` en pausas de `0.5 s` de `agarrar()`/`soltar()` y tras `STOP` esperando `RESET`. | **Parcial:** falta espera de transferencia/acuse externo. |
-| `FAULT` | `DO_FAULT` | `1` al activar `STOP` (enclavado en `paro_activo = True`) hasta `RESET`. | **Aproximado:** no cubre fallas de vacío, colisión o timeout. |
+| `WAIT` | `DO_WAIT` | `1` en pausas de `0.5 s` de `agarrar()`/`soltar()` y tras `STOP` esperando `RESET`. | **Parcial:** falta espera de transferencia externa. |
+| `FAULT` | `DO_FAULT` | `1` al activar `STOP` (enclavado en `paro_activo = True`) hasta `RESET`. | **Aproximado:** no incluye sensores de falla de agarre o timeout. |
 | `DONE` | `DO_DONE` | `1` al completar rutina sin interrupciones; se limpia al iniciar otra rutina o con `RESET`. | **Cumple**. |
 
-### 7.3 Diagrama de estados y protocolo de coordinación (DISEÑO OBJETIVO — Propuesto)
+### 3.2 Diagrama de estados y protocolo de coordinación (Diseño objetivo para futura integración)
+
+Aunque la Estación 3 opera de manera autónoma en esta entrega, se definió el diagrama de estados y la secuencia de *handshaking* para integrarla con las Estaciones 2 y 4:
 
 ```mermaid
 stateDiagram-v2
@@ -435,93 +427,91 @@ sequenceDiagram
     E3->>E4: 5. Liberación de zona (ZONE_CLEAR_OUT = 1)
 ```
 
-**Cambios mínimos pendientes en código para coordinación (Sección 6):**
-1. Agregar en `proyecto_v2.py` las señales de entrada (`REQ_IN`, `ZONE_CLEAR_IN`, `READY_NEXT`, `ACK_NEXT`) y salida (`READY_IN`, `ACK_IN`, `REQ_OUT`, `ZONE_CLEAR_OUT`).
-2. Implementar bandera booleana `transferencia_pendiente` para impedir una nueva transferencia sin `ACK_NEXT = 1`.
-3. Reservar `DO_WAIT` para esperas de transferencia/agarre y desvincularlo de `DO_FAULT`.
-4. Eliminar la definición duplicada de `_actualizar_rutina_label` en `panel_grap_hmi.py`.
+### 3.3 HMI local implementado para Estación 3 (`panel_grap_hmi.py`)
 
-### 7.4 HMI local implementado para Estación 3 (`panel_grap_hmi.py`)
+Interfaz desarrollada en `tkinter` con widgets personalizados (`BarraProgresoRedondeada`, `BotonRedondeado`), pulsos de comando de `400 ms` (`PULSO_MS`) y ciclo de actualización cada `150 ms` (`REFRESCO_MS`):
 
-Interfaz desarrollada en `tkinter` con widgets personalizados (`BarraProgresoRedondeada`, `BotonRedondeado`) y refresco cada `150 ms`:
-
-![HMI local de la Estación 3](Images/hmi.png)
+![HMI local de la Estación 3](10_videos_evidencias/img/hmi.png)
 
 | Elemento en pantalla | Tipo | Señal / Parámetro | Función |
 | :--- | :--- | :--- | :--- |
 | Indicador superior | Texto grande | `HMI_ESTADO` | Estado actual (*Listo*, *Ejecutando rutina X*, *Paro de emergencia - requiere RESET*, *Terminado*, *Programa detenido*). |
 | Barra de progreso | Barra (`0–100`) | `HMI_PROGRESO` | Porcentaje de avance de la rutina en curso. |
-| `R1 (bit 0)` y `R2 (bit 1)` | Interruptores | `DI_R1`, `DI_R2` | Seleccionan la rutina (`0` a `3`) antes de dar `START`. |
-| `Rutina seleccionada` | Texto | Calculado | Muestra número y nombre de la rutina elegida. |
-| `STOP (PARO DE EMERGENCIA)` | Interruptor enclavado | `DI_STOP` | Queda activado al hacer clic (*STOP ACTIVO (clic para liberar)*); corta el movimiento. |
+| Botones de rutina (`1`, `2`, `3`) | Botones seleccionables | `DI_R1`, `DI_R2` | Seleccionan la rutina (`1` a `3`, o `0` al desactivar) y codifican automáticamente sus bits `R1`/`R2` para RoboDK. |
+| `Rutina seleccionada` | Texto | Calculado | Muestra el nombre de la rutina actualmente elegida. |
+| `STOP (PARO DE EMERGENCIA)` | Interruptor enclavado | `DI_STOP` | Queda activado al hacer clic (*STOP ACTIVO (clic para liberar)*); frena el movimiento. |
 | `START` / `HOME` / `RESET` | Pulsadores (`400 ms`) | `DI_START`, `DI_HOME`, `DI_RESET` | Envían pulso de `1` durante `400 ms` para operar o recuperar el robot. |
 | `Encaje d (mm)` + `Aplicar d` | Campo numérico + botón | `HMI_D` | Modifica en vivo la profundidad de encaje `d` (defecto `18.0 mm`). |
-| LEDs `IDLE`..`DONE` | Indicadores LED (6) | `DO_IDLE`..`DO_DONE` | Estado en tiempo real de las 6 salidas digitales *(sin LED separado de VACIO)*. |
-| Registro de Eventos | Texto con scroll | `HMI_LOG` | Historial con hora (`[HH:MM:SS]`, últimas 50 líneas). |
+| LEDs `IDLE`..`DONE` | Indicadores LED (6) | `DO_IDLE`..`DO_DONE` | Estado en tiempo real de las 6 salidas digitales. |
+| Registro de Eventos | Texto con scroll | `HMI_LOG` | Historial con marca de tiempo (`[HH:MM:SS]`, últimas 50 líneas). |
 | `Terminar programa principal` | Botón con confirmación | `HMI_SALIR` | Detiene de forma ordenada el bucle de `proyecto_v2.py`. |
 
 **Procedimiento de operación:**
-1. **Normal:** verificar `IDLE` y `READY` encendidos → seleccionar `R1`/`R2` → ajustar `d` si aplica → pulsar `START` → esperar *Terminado* y LED `DONE`.
-2. **Recuperación tras STOP:** clic en `STOP` (enciende `FAULT` y `WAIT`) → resolver causa → clic en `STOP` para liberar → *(opcional)* `HOME` → `RESET` (enciende `IDLE`/`READY`) → listo para `START`.
+1. **Operación normal:** verificar `IDLE` y `READY` encendidos → seleccionar rutina → ajustar `d` si aplica → pulsar `START` → esperar estado *Terminado* y LED `DONE`.
+2. **Recuperación tras `STOP`:** clic en `STOP` (enciende `FAULT` y `WAIT`) → resolver causa → clic en `STOP` para liberar → *(opcional)* `HOME` → `RESET` (enciende `IDLE`/`READY`) → listo para nuevo `START`.
 
 ---
 
-## 8. Simulaciones y diseño mecánico (`08_simulaciones_cad/`)
+## 4. Simulación y diseño mecánico (`08_simulaciones_cad/`)
 
-### 8.1 Simulación en RoboDK (Estación 3)
+### 4.1 Simulación en RoboDK (`08_simulaciones_cad/robodk/proyecto.rdk`)
 
 1. Cargar `08_simulaciones_cad/robodk/proyecto.rdk`.
-2. Verificar en el árbol: robot **Yaskawa Motoman MH6**, herramienta `Ventosas`, frame `Mesa` (`Home`, `Target 2`, sub-frame `Pieza`) y targets hijos de `Pieza` (`Target izq`, `Target der`, `Target arriba`).
+2. Verificar en el árbol: robot **Yaskawa Motoman MH6**, herramienta `Gripper`, frame `Mesa` (`Home`, `Target 2`, sub-frame `Pieza`) y targets hijos de `Pieza` (`Target izq`, `Target der`, `Target arriba`).
 3. Confirmar modo **Simular** (clic derecho sobre `proyecto_v2` → *Ejecutar en el robot* desmarcado).
 
-### 8.2 Simulaciones de otras estaciones y documentación mecánica
+### 4.2 Documentación técnica y verificación mecánica
 
-- **RobotStudio (Estaciones 1 y 4):** `[POR COMPLETAR: subir paquetes .rspag y guía de apertura]`.
-- **EPSON RC+ (Estación 2):** `[POR COMPLETAR: subir proyecto de simulación y guía de apertura]`.
-- **Planos técnicos (`08_simulaciones_cad/planos/`):** `[POR COMPLETAR: planos acotados en PDF]`.
-- **Verificación dimensional y esfuerzos:** `[POR COMPLETAR: medición real de diámetros de PVC 1/2", tolerancias de encaje, validación de d = 18.0 mm, fuerza de succión de ventosas y justificación de inserción segura en fixture]`.
+- **Planos acotados (`08_simulaciones_cad/planos/`):** `[POR COMPLETAR: adjuntar planos técnicos acotados en PDF de Base for T, Base for pipe y Gripper]`.
+- **Verificación dimensional y esfuerzos:** `[POR COMPLETAR: medición real de diámetros de PVC 1/2", tolerancias de encaje, validación experimental de d = 18.0 mm y fuerza de sujeción/inserción del gripper]`.
 
-### 8.3 Modelos CAD de soportes (*fixtures*) para tubería y accesorios de PVC
+### 4.3 Modelos CAD y fabricación física (Impresión 3D)
 
-Para garantizar la repetibilidad de posición y evitar desplazamientos durante la toma (*pick*) y el ensamble de la tubería de **PVC de 1/2"**, se diseñaron tres modelos CAD fabricados mediante impresión 3D (FDM). Cada soporte responde a una orientación de trabajo y estrategia de estabilidad distinta:
+Para sustituir la ausencia del robot auxiliar Pincher P3 y garantizar repetibilidad durante el *pick & place* e inserción de piezas de **PVC de 1/2"**, se diseñaron tres componentes en CAD (`.step`) fabricados físicamente mediante impresión 3D:
 
-| Modelo | Nombre del soporte | Orientación de la pieza | Pieza objetivo | Características principales de diseño | Archivo CAD |
-| :---: | :--- | :---: | :--- | :--- | :--- |
-| **1** | Soporte vertical compacto con anclaje | Vertical | Tubo PVC 1/2" | Base cuadrada compacta de bordes redondeados, collarín cilíndrico central y orificios pasantes para fijación a mesa. | `08_simulaciones_cad/cad/soporte_1_vertical_compacto.step` |
-| **2** | Soporte vertical con placa estabilizadora tipo panal | Vertical | Tubo PVC 1/2" | Placa base rectangular amplia con aligeramiento hexagonal (panal de abeja), bordes modulares y collarín cilíndrico central. | `08_simulaciones_cad/cad/soporte_2_vertical_panal.step` |
-| **3** | Soporte horizontal tipo cuna con placa estabilizadora | Horizontal | Unión recta / tubo PVC 1/2" | Placa base rectangular con entramado hexagonal y cuna central con paredes laterales guía que dejan libres ambos extremos. | `08_simulaciones_cad/cad/soporte_3_horizontal_cuna.step` |
+| Componente | Función en la Estación 3 | Archivo CAD (`.step`) | Evidencia física |
+| :--- | :--- | :--- | :--- |
+| **Base de la receta (`Base for T`)** | Sostener y alinear la pieza base de la receta (T / unión / codo) durante el encaje de tubos. | `08_simulaciones_cad/cad/Base for T.step` | `08_simulaciones_cad/fotos/resultado_baseT.jpeg` |
+| **Base de los tubos (`Base for pipe`)** | Mantener los tramos de tubo de PVC de 1/2" en posición fija y repetible para la toma (*pick*). | `08_simulaciones_cad/cad/Base for pipe.step` | `08_simulaciones_cad/fotos/resultado_pipe.jpeg` |
+| **Efector final (`Gripper`)** | Sujetar y trasladar los tramos de tubo desde la base de alimentación hasta los targets de ensamble. | `08_simulaciones_cad/cad/Gripper.step` | `08_simulaciones_cad/fotos/resultado_gripper.jpeg` |
 
-#### Modelo 1 — Soporte vertical compacto con anclaje
-- **Propósito:** Mantener un tramo de tubo de PVC de 1/2" en posición vertical ocupando la mínima huella posible en la mesa de trabajo.
-- **Geometría CAD:** Base cuadrada con esquinas redondeadas, cavidad cilíndrica central con escalón de centrado para el diámetro exterior del tubo y orificios en las esquinas superiores para atornillado o fijación con pines sobre la superficie de la estación.
-- **Vista CAD:** `[POR COMPLETAR: insertar render/captura CAD del Modelo 1]`
+#### Base de la receta (`Base for T.step`)
 
-#### Modelo 2 — Soporte vertical con placa estabilizadora tipo panal
-- **Propósito:** Sostener un tramo de tubo de PVC de 1/2" en posición vertical incrementando la estabilidad frente al vuelco sin depender obligatoriamente de tornillos de anclaje.
-- **Geometría CAD:** Placa rectangular de gran área con patrón de vaciado hexagonal (*honeycomb*) orientado a reducir consumo de filamento y tiempo de impresión sin sacrificar rigidez en el plano. Incorpora muescas/bordes modulares en su perímetro y un collarín cilíndrico elevado en el centro para guiar el tubo.
-- **Vista CAD:** `[POR COMPLETAR: insertar render/captura CAD del Modelo 2]`
+![Resultado físico de la base de la receta](08_simulaciones_cad/fotos/resultado_baseT.jpeg)
 
-#### Modelo 3 — Soporte horizontal tipo cuna con placa estabilizadora
-- **Propósito:** Posicionar y retener una unión recta (o tramo corto de PVC de 1/2") en orientación horizontal, manteniendo alineado su eje y dejando despejadas sus bocas para operaciones de inserción axial.
-- **Geometría CAD:** Comparte la arquitectura de placa base rectangular con entramado hexagonal y bordes modulares del Modelo 2, sustituyendo el collarín vertical por una cuna central con paredes laterales de contención que abrazan el contorno cilíndrico de la pieza.
-- **Vista CAD:** `[POR COMPLETAR: insertar render/captura CAD del Modelo 3]`
+- **Propósito:** Fijar y orientar el accesorio base de la receta sobre la mesa de trabajo para absorber los esfuerzos de inserción axial del Motoman MH6.
+- **Detalles de diseño y fabricación:** `[POR COMPLETAR: dimensiones principales, material de impresión, relleno %, tiempo de impresión y ajuste observado con el accesorio de PVC de 1/2"]`.
+
+#### Base de los tubos (`Base for pipe.step`)
+
+![Resultado físico de la base de los tubos](08_simulaciones_cad/fotos/resultado_pipe.jpeg)
+
+- **Propósito:** Posicionar los tramos de tubería de PVC de 1/2" en el punto de recogida (`Target 2`), garantizando concentricidad y extracción sin atascos.
+- **Detalles de diseño y fabricación:** `[POR COMPLETAR: dimensiones principales, material de impresión, relleno %, tiempo de impresión y estabilidad observada durante las pruebas]`.
+
+#### Efector final (`Gripper.step`)
+
+![Resultado físico del gripper](08_simulaciones_cad/fotos/resultado_gripper.jpeg)
+
+- **Propósito:** Interfaz mecánica montada en la brida del Yaskawa Motoman MH6 para sujetar y liberar los tramos de tubo durante las rutinas de ensamblaje.
+- **Detalles de diseño y fabricación:** `[POR COMPLETAR: mecanismo de accionamiento/sujeción, acople a la brida del MH6, material, relleno % y desempeño en pruebas de agarre]`.
 
 ---
 
-## 9. Pruebas y resultados (`09_pruebas_resultados/`)
+## 5. Pruebas y resultados (`09_pruebas_resultados/`)
 
-**Archivos en el repositorio:** `09_pruebas_resultados/matriz_pruebas.md`.
+**Archivo en el repositorio:** `09_pruebas_resultados/matriz_pruebas.md`.
 
-### 9.1 Matriz de pruebas — Estación 3 (Yaskawa Motoman MH6)
+### 5.1 Matriz de pruebas funcionales — Estación 3 (Yaskawa Motoman MH6)
 
-> **Estado:** todas las pruebas figuran como **Pendiente** hasta adjuntar evidencia de ejecución en RoboDK y/o laboratorio.
+> **Estado:** pendiente de diligenciar con los resultados y evidencias de ejecución en RoboDK y/o laboratorio.
 
 | ID | Descripción | Condición inicial | Entrada | Resultado esperado | Resultado obtenido | Estado | Evidencia |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
 | `PR-01` | `START` sin rutina | `IDLE=1`, `READY=1`, `R1=0`, `R2=0` | Pulso `START` (400 ms) | Robot no se mueve; aviso en log; `DONE=0`, `READY=1`. | `[POR COMPLETAR]` | Pendiente | `[POR COMPLETAR]` |
-| `PR-02` | Rutina 1 (T y dos tubos) | `READY=1`, `R1=1`, `R2=0` | Pulso `START` | Coloca pieza en `Target izq` y `Target der`, vuelve a `Home`, `DONE=1`. | `[POR COMPLETAR]` | Pendiente | `[POR COMPLETAR]` |
-| `PR-03` | Rutina 2 (Unión) | `READY=1`, `R1=0`, `R2=1` | Pulso `START` | Coloca pieza en `Target arriba`, vuelve a `Home`, `DONE=1`. | `[POR COMPLETAR]` | Pendiente | `[POR COMPLETAR]` |
-| `PR-04` | Rutina 3 (Codo izq.) | `READY=1`, `R1=1`, `R2=1` | Pulso `START` | Coloca pieza en `Target izq`, vuelve a `Home`, `DONE=1`. | `[POR COMPLETAR]` | Pendiente | `[POR COMPLETAR]` |
+| `PR-02` | Rutina 1 (T y dos tubos) | `READY=1`, `R1=1`, `R2=0` | Pulso `START` | Coloca tubo en `Target izq` y `Target der`, vuelve a `Home`, `DONE=1`. | `[POR COMPLETAR]` | Pendiente | `[POR COMPLETAR]` |
+| `PR-03` | Rutina 2 (Unión) | `READY=1`, `R1=0`, `R2=1` | Pulso `START` | Coloca tubo en `Target arriba`, vuelve a `Home`, `DONE=1`. | `[POR COMPLETAR]` | Pendiente | `[POR COMPLETAR]` |
+| `PR-04` | Rutina 3 (Codo izq.) | `READY=1`, `R1=1`, `R2=1` | Pulso `START` | Coloca tubo en `Target izq`, vuelve a `Home`, `DONE=1`. | `[POR COMPLETAR]` | Pendiente | `[POR COMPLETAR]` |
 | `PR-05` | `STOP` en movimiento | Rutina 1 en curso (`RUN=1`) | Activar `STOP` | Freno inmediato (`robot.Stop()`), `FAULT=1`, `WAIT=1`, pieza no se suelta. | `[POR COMPLETAR]` | Pendiente | `[POR COMPLETAR]` |
 | `PR-06` | `START` sin `RESET` | `STOP` liberado, `paro_activo=True` | Pulso `START` | `START` ignorado; aviso en log (*requiere RESET*). | `[POR COMPLETAR]` | Pendiente | `[POR COMPLETAR]` |
 | `PR-07` | Recuperación con `HOME` | `STOP` liberado, `paro_activo=True` | Pulso `HOME` | Va a `Home`; mantiene `FAULT=1` hasta `RESET`. | `[POR COMPLETAR]` | Pendiente | `[POR COMPLETAR]` |
@@ -529,96 +519,65 @@ Para garantizar la repetibilidad de posición y evitar desplazamientos durante l
 | `PR-09` | Cambio de `d` en vivo | `READY=1`, `d=18.0` | Cambiar `d` y `Aplicar d` | `encajar()` usa el nuevo valor `200 + d` mm. | `[POR COMPLETAR]` | Pendiente | `[POR COMPLETAR]` |
 | `PR-10` | Cierre ordenado HMI | Programa corriendo | *Terminar programa principal* | `HMI_SALIR=1`, termina limpiamente, estado *Programa detenido*. | `[POR COMPLETAR]` | Pendiente | `[POR COMPLETAR]` |
 
-### 9.2 Indicadores de desempeño de la línea (10 ciclos manual vs. automatizado)
+### 5.2 Indicadores de desempeño de la Estación 3 (Manual vs. Automatizado)
 
-| Indicador | Meta declarada | Resultado manual | Resultado automatizado | Observaciones |
+| Indicador | Meta declarada | Resultado manual | Resultado automatizado (Estación 3) | Observaciones |
 | :--- | :---: | :---: | :---: | :--- |
-| Exactitud de clasificación | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
-| Éxito de recogida/colocación | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
-| Éxito de transferencia | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
-| Éxito de montaje | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
-| Tiempo de ciclo (por estación y global) | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
-| Consistencia geométrica | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
-| Disponibilidad de la línea | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
+| Éxito de recogida/colocación (*pick & place*) | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
+| Éxito de ensamblaje (Rutinas 1, 2 y 3) | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
+| Tiempo de ciclo por rutina (s) | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
+| Consistencia geométrica / repetibilidad | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
+| Disponibilidad de la estación | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
 
-- **Fallas encontradas y análisis:** `[POR COMPLETAR: documentar incidencias en simulación y laboratorio]`.
-
-### 9.3 Resultados de fabricación y sujeción de los soportes CAD
-
-Los tres diseños fueron impresos en 3D y probados físicamente con tubería y accesorios comerciales de **PVC de 1/2"** (Pavco Wavin).
-
-#### Resultado Modelo 1 — Soporte vertical compacto
-
-![Resultado físico Modelo 1](08_simulaciones_cad/fotos/resultado_soporte_1.jpeg)
-
-- **Fabricación:** Impresión 3D en filamento morado, acabado uniforme y tolerancia ajustada al diámetro exterior del tubo.
-- **Desempeño de sujeción:** Mantiene el tubo de PVC de 1/2" completamente vertical y centrado con mínima ocupación espacial. Por su huella reducida, requiere fijación mecánica a la mesa mediante sus orificios laterales para absorber fuerzas laterales durante la operación del robot.
-
-#### Resultado Modelo 2 — Soporte vertical con placa estabilizadora tipo panal
-
-![Resultado físico Modelo 2](08_simulaciones_cad/fotos/resultado_soporte_2.jpeg)
-
-- **Fabricación:** Impresión 3D en filamento morado con estructura aligerada tipo panal de abeja correctamente definida.
-- **Desempeño de sujeción:** Sostiene el tubo de PVC de 1/2" en posición vertical con una estabilidad notablemente superior frente al vuelco gracias a la mayor área de apoyo de la placa base. El collarín central guía y retiene la base del tubo sin holguras excesivas, permitiendo una extracción vertical limpia.
-
-#### Resultado Modelo 3 — Soporte horizontal tipo cuna
-
-![Resultado físico Modelo 3](08_simulaciones_cad/fotos/resultado_soporte_3.jpeg)
-
-- **Fabricación:** Impresión 3D en filamento blanco con el mismo patrón base hexagonal y apoyos laterales en cuna.
-- **Desempeño de sujeción:** Aloja con precisión una unión recta de PVC de 1/2" en posición horizontal, evitando que ruede sobre la mesa y manteniendo ambos extremos despejados para facilitar el acople de tubos o el agarre superior por parte del efector final.
-
-#### Resumen comparativo de resultados físicos
-
-| Modelo | Estabilidad autónoma | Huella en mesa | Ajuste con PVC 1/2" | Uso recomendado en la celda | Observaciones / Parámetros de impresión |
-| :---: | :---: | :---: | :---: | :--- | :--- |
-| **Modelo 1** | Media *(requiere anclaje)* | Muy baja | Ajustado (vertical) | Puestos fijos atornillados a la mesa | `[POR COMPLETAR: material, relleno % y tiempo de impresión]` |
-| **Modelo 2** | Alta | Media-alta | Ajustado (vertical) | Alimentación vertical de tubos de PVC | `[POR COMPLETAR: material, relleno % y tiempo de impresión]` |
-| **Modelo 3** | Alta | Media-alta | Ajustado (horizontal) | Sujeción de uniones rectas para ensamble | `[POR COMPLETAR: material, relleno % y tiempo de impresión]` |
+- **Fallas encontradas y análisis:** `[POR COMPLETAR: documentar incidencias en simulación RoboDK y/o pruebas físicas en LabSIR]`.
 
 ---
 
-## 10. Vídeos y evidencias (`10_videos_evidencias/`)
+## 6. Vídeos y evidencias (`10_videos_evidencias/`)
 
 - **Enlace al vídeo final:** `[POR COMPLETAR: enlace de YouTube / Drive — incluir introducción institucional de LabSIR]`.
-- **Guion sugerido:**
-  1. Introducción institucional de LabSIR.
-  2. Presentación de la línea completa y participación de cada integrante.
-  3. Demostración de la Estación 3 (Yaskawa Motoman MH6) en RoboDK + HMI: selección de rutinas, ejecución, `STOP` en movimiento, recuperación con `HOME`/`RESET` y ajuste de `d`.
-  4. Demostración de las demás estaciones y funcionamiento real `[POR COMPLETAR]`.
-- **Capturas pendientes en `10_videos_evidencias/img/`:**
-  - [ ] `hmi_idle.png`, `hmi_run.png`, `hmi_stop_fault.png`, `hmi_done.png`
-  - [ ] `robodk_estacion.png`, `robodk_frames_targets.png`
+- **Guion del vídeo:**
+  1. Introducción institucional de LabSIR y presentación de los integrantes del equipo.
+  2. Contexto de la Estación 3 dentro de la línea y aclaración del alcance (Motoman MH6 sin PhantomX Pincher P3).
+  3. Presentación del diseño CAD y los componentes impresos en 3D (`Base for T`, `Base for pipe`, `Gripper`).
+  4. Demostración en RoboDK + HMI (`panel_grap_hmi.py`): selección de rutinas, ejecución completa, paro `STOP` en movimiento, recuperación con `HOME`/`RESET` y ajuste en vivo de `d`.
+  5. Pruebas en robot real / conclusiones `[POR COMPLETAR]`.
+- **Imágenes ya incluidas en `10_videos_evidencias/img/`:**
+  - `hmi.png`
+  - `frames.png`
+  - `robodk_frames_targets.png`
 
 ---
 
-## 11. Responsables y bitácora (`responsables.md`)
+## 7. Responsables y bitácora (`responsables.md`)
 
-### 11.1 Matriz de responsabilidades
+### 7.1 Matriz de responsabilidades (Estación 3)
 
-| Integrante | Estación | Rol principal | Evidencia verificable | Estado |
-| :--- | :---: | :--- | :--- | :---: |
-| `[POR COMPLETAR: Nombre 1]` | Estación 3 | Programación Motoman MH6 (`proyecto_v2.py`), HMI (`panel_grap_hmi.py`) y documentación | Código, simulación, E/S y README | En curso |
-| `[POR COMPLETAR: Nombre 2]` | Estación 3 | `[POR COMPLETAR: CAD / simulación / pruebas]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
-| `[POR COMPLETAR: Equipo E1]` | Estación 1 | ABB Caín + Pincher P1 + Visión | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
-| `[POR COMPLETAR: Equipo E2]` | Estación 2 | Epson Junior + Pincher P2 | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
-| `[POR COMPLETAR: Equipo E4]` | Estación 4 | ABB Abel + Pincher P4 | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
+| Integrante | Rol principal | Evidencia verificable | Estado |
+| :--- | :--- | :--- | :---: |
+| Diego A. Barragan M. | Documentación, modelado y control de robots | `[POR COMPLETAR]` | En curso |
+| Julieth M. Rojas C. | Programación, simulación y control de robots | `[POR COMPLETAR]` | En curso |
+| Issac Jordan | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
+| Felipe Vargas | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
 
-### 11.2 Bitácora cronológica (Estación 3)
+### 7.2 Bitácora cronológica
 
 | Fecha | Autor | Cambio / Actividad | Aporte al proyecto | Lecciones aprendidas |
 | :--- | :--- | :--- | :--- | :--- |
 | `[POR COMPLETAR]` | `[POR COMPLETAR]` | Migración de script base a control por E/S simuladas y HMI externo en `tkinter`. | Separación de interfaz y lógica; vigilancia de `STOP` en movimiento. | `getDI()`/`getParam()` devuelven texto; es obligatorio convertir a número (`a_bit`) para no evaluar `"0"` como verdadero. |
 | `[POR COMPLETAR]` | `[POR COMPLETAR]` | Búsqueda de targets restringida por frame padre (`Mesa` y `Pieza`). | Resolvió ambigüedad entre los dos `Target 2` de la estación. | En RoboDK conviene buscar targets en `frame.Childs()` cuando hay nombres repetidos. |
-| `[POR COMPLETAR]` | `[POR COMPLETAR]` | Definición de alcance sin Pincher P3. | Se fijó el puesto de pieza para garantizar operación autónoma del Motoman MH6. | Documentar tempranamente dependencias entre equipos evita bloqueos de integración. |
-| `[POR COMPLETAR]` | `[POR COMPLETAR]` | Diseño CAD e impresión 3D de 3 soportes (*fixtures*) para tubería y uniones de PVC de 1/2". | Validación física de sujeción vertical (compacta y con placa panal) y horizontal (cuna para unión). | El entramado hexagonal reduce material manteniendo estabilidad; el soporte compacto requiere fijación a mesa. |
+| `[POR COMPLETAR]` | `[POR COMPLETAR]` | Reajuste de alcance sin PhantomX Pincher P3. | Se definieron *fixtures* fijos para garantizar la operación autónoma del Motoman MH6 ante la falta de respuesta del equipo de P3. | Documentar tempranamente dependencias entre equipos evita bloqueos en la entrega final. |
+| `[POR COMPLETAR]` | `[POR COMPLETAR]` | Diseño CAD (`.step`) e impresión 3D de `Base for T`, `Base for pipe` y `Gripper`. | Validación física de la sujeción de tubos, pieza base y efector final para PVC de 1/2". | `[POR COMPLETAR: lecciones aprendidas de tolerancias e impresión 3D]` |
 
 ---
 
-## Checklist rápido de pendientes antes de la entrega
+## Checklist de pendientes antes de la entrega
 
-- [ ] **Estación 3:** confirmar si la Rutina 2 (Unión) queda en `Target arriba` o igual a Rutina 1 (`izq` + `der`).
-- [ ] **Estación 3:** eliminar el método duplicado `_actualizar_rutina_label` en `07_hmi_integracion/panel_grap_hmi.py`.
-- [ ] **Estación 3 / CAD:** subir las 3 fotos (`resultado_soporte_1.jpeg`, `resultado_soporte_2.jpeg`, `resultado_soporte_3.jpeg`) a `08_simulaciones_cad/fotos/` y los archivos `.step`/`.stl` a `08_simulaciones_cad/cad/`.
-- [ ] **Estación 3:** subir archivo `.rdk`, capturas en `10_videos_evidencias/img/`, planos en `08_simulaciones_cad/planos/` y diligenciar `PR-01` a `PR-10`.
-- [ ] **Línea global:** completar secciones de Estaciones 1, 2, 4, Visión Artificial, HMI común, tabla de indicadores (10 ciclos) y enlace al vídeo final.
+- [ ] Completar las fichas de integrantes de **Issac Jordan** y **Felipe Vargas** y actualizar la matriz en `responsables.md`.
+- [ ] Completar los parámetros de impresión 3D y medidas físicas de `Base for T`, `Base for pipe` y `Gripper` en la Sección 4.3.
+- [ ] Subir planos acotados en PDF a `08_simulaciones_cad/planos/`.
+- [ ] Confirmar si la Rutina 2 (`Unión`) permanece en `Target arriba` o requiere dos inserciones (`izq` + `der`).
+- [ ] Diligenciar resultados y evidencias de `PR-01` a `PR-10` en `09_pruebas_resultados/matriz_pruebas.md` y en la Sección 5.
+- [ ] Completar tiempos de ciclo, métricas de desempeño y análisis de fallas en la Sección 5.2.
+- [ ] Agregar el esquema de distribución física de la celda, modelo exacto del controlador Yaskawa y evaluación de riesgos en la Sección 1.3 / 2.1.
+- [ ] Insertar el enlace al vídeo final en la Sección 6.
