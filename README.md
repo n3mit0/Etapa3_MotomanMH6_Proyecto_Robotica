@@ -133,7 +133,7 @@ Las demás estaciones de la línea global (Estaciones 1, 2, 4 y Visión Artifici
 - **Rol en el equipo:** Control y operación del manipulador
 - **Intereses:** Control, sensores y actuadores, automatización, robótica industrial, electrónica
 - **Descripción breve:**  
-  `[POR COMPLETAR]`
+  Estudiante de octavo semestre de Ingeniería Mecatrónica de la Universidad Nacional de Colombia.
 
 ---
 
