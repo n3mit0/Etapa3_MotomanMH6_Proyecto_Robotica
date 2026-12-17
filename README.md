@@ -96,11 +96,11 @@ proyecto_linea_pvc_labsir/
 │   └── panel_grap_hmi.py                        # Interfaz gráfica en tkinter conectada a RoboDK (Estación 3)
 ├── 08_simulaciones_cad/                         # Estaciones virtuales (RobotStudio, RoboDK, EPSON RC+), CAD y planos
 │   ├── robodk/
-│   │   └── proyecto.rdk                         # [POR COMPLETAR: archivo de estación RoboDK]
+│   │   └── proyecto.rdk                         # Archivo de estación RoboDK
 │   ├── cad/                                     # Modelos CAD (STEP/SLDPRT/STL) de grippers y soportes (fixtures)
-│   │   ├── soporte_1_vertical_compacto.step     # [POR COMPLETAR: archivo CAD Modelo 1]
-│   │   ├── soporte_2_vertical_panal.step        # [POR COMPLETAR: archivo CAD Modelo 2]
-│   │   └── soporte_3_horizontal_cuna.step       # [POR COMPLETAR: archivo CAD Modelo 3]
+│   │   ├── Base for T.step                      # Archivo .step de la base de la receta
+│   │   ├── Base for pipe.step                   # Archivo .step de la base de los tubos
+│   │   └── Gripper.step                         # Archivo .step del gripper
 │   ├── planos/                                  # [POR COMPLETAR: planos acotados en PDF]
 │   └── fotos/                                   # Fotos de los soportes impresos en 3D y montaje real
 │       ├── resultado_soporte_1.jpeg             # Resultado físico Modelo 1 (soporte vertical compacto)
@@ -112,7 +112,7 @@ proyecto_linea_pvc_labsir/
     └── img/
         ├── hmi.png
         ├── frames.png
-        └── robodk_frames_targets.png            # [POR COMPLETAR: árbol de frames y targets]
+        └── robodk_frames_targets.png            # Arbol de frames y targets
 ```
 
 ---
