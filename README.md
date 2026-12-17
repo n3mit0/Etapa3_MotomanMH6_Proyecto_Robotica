@@ -585,7 +585,7 @@ Para sustituir la ausencia del robot auxiliar Pincher P3 y garantizar repetibili
 | Diego A. Barragan M. | Documentación, modelado y control de robots | `[POR COMPLETAR]` | En curso |
 | Julieth M. Rojas C. | Programación, simulación y control de robots | `[POR COMPLETAR]` | En curso |
 | Isaac Jordán Oviedo | Asistente | `[POR COMPLETAR]` | En curso |
-| Felipe Vargas | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
+| Felipe Vargas  |Asistencia | | En curso |
 
 ### 7.2 Bitácora cronológica
 
@@ -598,10 +598,4 @@ Para sustituir la ausencia del robot auxiliar Pincher P3 y garantizar repetibili
 
 ---
 
-## Checklist de pendientes antes de la entrega
 
-- [ ] Completar la ficha de integrante de **Felipe Vargas** y las evidencias en la Sección 7.1.
-- [ ] Completar los parámetros de impresión 3D y medidas físicas de `Base for T`, `Base for pipe` y `Gripper` en la Sección 4.3.
-- [ ] Diligenciar los resultados de la matriz de pruebas (`PR-01` a `PR-10`) y las métricas de simulación en la Sección 5.
-- [ ] Agregar el esquema de distribución de la celda y evaluación de riesgos en la Sección 1.3.
-- [ ] Insertar el enlace al vídeo final en la Sección 6.
