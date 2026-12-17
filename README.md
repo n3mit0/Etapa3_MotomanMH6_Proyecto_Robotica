@@ -13,7 +13,7 @@
 
 <h4>Diego Barragan <br>
     Julieth Rojas <br>
-    Issac Jordan <br>
+    Isaac Jordan <br>
     Felipe Vargas
 </h4>
 
@@ -78,14 +78,14 @@ En consecuencia, este proyecto documenta e implementa exclusivamente la **operac
 
 ### Isaac Jordan
 
-- **Nombre completo:** `Isaac Jordán Oviedo`
-- **Carrera:** `Ingeniería Mecatrónica`
-- **Correo institucional:** `ijordan@unal.edu.co`
-- **Usuario de GitHub:** `ijordan-svg`
-- **Rol en el equipo:** `Asistente`
-- **Intereses:** `Videojuegos - Aprender - Automatización - Coordinación de Trabajo en Equipo`
+- **Nombre completo:** Isaac Jordán Oviedo
+- **Carrera:** Ingeniería Mecatrónica
+- **Correo institucional:** ijordan@unal.edu.co
+- **Usuario de GitHub:** ijordan-svg
+- **Rol en el equipo:** Asistente
+- **Intereses:** Videojuegos - Aprender - Automatización - Coordinación de Trabajo en Equipo
 - **Descripción breve:**  
-  `Estudiante de Ingeniería Mecatrónica, interesado en el desarrollo de proyectos relacionados con la electrónica, programación y automatización. Tengo especial interés en los microcontroladores, servomecanismos, robótica y sistemas de control, así como en la integración de hardware y software para el desarrollo de soluciones tecnológicas. Me caracterizo por mis habilidades de trabajo en equipo, gestión de recursos y coordinación de grupos de trabajo, acompañadas de una comunicación asertiva y capacidad para resolver problemas. Me motiva el aprendizaje continuo y la aplicación de mis conocimientos en proyectos prácticos e innovadores.`
+  Estudiante de Ingeniería Mecatrónica, interesado en el desarrollo de proyectos relacionados con la electrónica, programación y automatización. Tengo especial interés en los microcontroladores, servomecanismos, robótica y sistemas de control, así como en la integración de hardware y software para el desarrollo de soluciones tecnológicas. Me caracterizo por mis habilidades de trabajo en equipo, gestión de recursos y coordinación de grupos de trabajo, acompañadas de una comunicación asertiva y capacidad para resolver problemas. Me motiva el aprendizaje continuo y la aplicación de mis conocimientos en proyectos prácticos e innovadores.
 
 ---
 
