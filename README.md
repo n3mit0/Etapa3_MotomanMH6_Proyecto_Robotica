@@ -5,7 +5,7 @@
     <img src="https://imgur.com/Os03JoE.png" alt="Escudo UNAL" width="350px">
 </picture>
 
-<h3>Curso de Robótica Industrial 2026-II · LabSIR</h3>
+<h3>Curso de Robótica 2026-II · LabSIR</h3>
 
 <h1>Estación 3: Ensamblaje Automatizado de Tuberías de PVC con Yaskawa Motoman MH6</h1>
 
