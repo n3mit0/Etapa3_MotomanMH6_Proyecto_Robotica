@@ -203,15 +203,29 @@ flowchart LR
 
 ### 1.3 Distribución de celda y seguridad
 
-- **Distribución de la Estación 3:** `[POR COMPLETAR: insertar esquema/plano de la mesa del Motoman MH6 en la simulación, ubicación de la base de tubos, base de receta y zona de alcance del robot]`.
-- **Evaluación de riesgos (para futuro despliegue físico):** `[POR COMPLETAR: evaluación de riesgos, resguardos, interbloqueos y procedimiento de puesta en marcha, parada y recuperación en LabSIR]`.
+El siguiente plano-planta documenta la disposición espacial de referencia de la **Estación 3** para un futuro despliegue físico en **LabSIR** (recordando que en esta entrega la validación se realizó en simulación completa en RoboDK integrada con el HMI, sin intervención sobre el robot real ni integración del robot auxiliar Pincher P3).
 
-> **ADVERTENCIA CRÍTICA DE SEGURIDAD (Para un futuro despliegue en robot real):**
-> 1. El robot **Yaskawa Motoman MH6** es un manipulador industrial estándar y **no** cuenta con certificación colaborativa para contacto humano. Debe mantenerse el área de trabajo despejada durante cualquier prueba física.
-> 2. El botón **STOP** por software en el HMI (`panel_grap_hmi.py`) y la señal `DI_STOP` en Python **NO reemplazan el paro de emergencia físico (E-Stop cableado)** del controlador Yaskawa (`DX100`).
-> 3. En caso de llevar el programa al laboratorio real (LabSIR) con presencia del laboratorista: ejecutar las primeras pruebas en modo **TEACH** a velocidad reducida (`<= 250 mm/s`) con hombre muerto (*deadman switch*) activo y supervisión docente.
+![Plano-planta de la Estación 3: Yaskawa Motoman MH6](Images/plano_planta_estacion3.jpeg)
 
----
+*Vista superior. Cotas en metros (excepto fixtures en milímetros). Según la nota del plano, las distancias entre elementos se toman entre centros y los bloques de breakers/totalizador se representan de forma esquemática.*
+
+#### 1.3.1 Dimensiones y distribución de planta
+
+| Elemento | Equivalencia en repositorio / CAD | Dimensiones | Ubicación / separación acotada | Observaciones |
+| :--- | :--- | :---: | :--- | :--- |
+| **Robot Yaskawa Motoman MH6 sobre riel** | Robot principal (`RoboDK/proyecto.rdk`) | Ancho del riel: `0.80 m` *(longitud total no acotada)* | Referencia central de la celda; frente orientado hacia la mesa de trabajo | Barra de escala de `1 m` incluida como referencia visual. |
+| **Mesa de trabajo** | Frame `Mesa` | `1.20 m × 0.60 m` | A `0.40 m` al frente del borde del riel | Aloja los dos *fixtures* fijos de alimentación y ensamble. |
+| **Fixture: Dispensador de tubos** | `CAD/Base for pipe.step` (`Target 2`) | `140 mm × 200 mm` | Lado izquierdo de la mesa en vista superior | Posiciona los tramos de tubo de PVC de 1/2" para el *pick*. |
+| **Fixture: Sujeción de joints** | `CAD/Base for T.step` (frame `Pieza`) | `140 mm × 200 mm` | Lado derecho de la mesa; separado `150 mm` del dispensador | Sostiene la pieza base (T, unión o codo) durante el encaje. |
+| **Eje externo** | Hardware auxiliar de estación | `1.16 m × 0.50 m` | `1.15 m` hacia atrás del riel y `0.90 m` a la derecha del robot* | *Desde la orientación frontal del robot (flecha roja), su derecha corresponde al lado izquierdo de la vista superior. |
+| **Controlador Yaskawa** | Controlador previsto (`DX100`, por verificar en placa) | `0.80 m × 0.65 m` | `2.46 m` respecto al eje/base del robot | Ubicado en la zona posterior, fuera del frente operativo. |
+| **Breakers** | Protecciones eléctricas *(esquemático)* | Esquemático | `0.80 m` lateralmente respecto al controlador | Bloque de alimentación eléctrica. |
+| **Totalizador** | Seccionamiento principal *(esquemático)* | Esquemático | `0.93 m` respecto a los *breakers* | Cota vertical de referencia superior del área de alimentación: `0.60 m`. |
+
+**Ocupación de la mesa y zona de alcance:**
+- **Aprovechamiento de la mesa:** ambos *fixtures* y su separación (`140 mm + 150 mm + 140 mm`) ocupan `430 mm × 200 mm` (`0.43 m × 0.20 m`), dejando un margen libre acumulado de `0.77 m` en el ancho y `0.40 m` en la profundidad de la mesa de `1.20 m × 0.60 m` (si se disponen centrados, quedan `~385 mm` libres a cada lado y `~200 mm` adelante y atrás).
+- **Zona de alcance del robot:** el plano-planta actual **no traza la envolvente cinemática ni el radio de alcance máximo** del Motoman MH6 (queda pendiente superponer el volumen de alcance real desde RoboDK/catálogo antes de un montaje físico). Operativamente, la zona de trabajo activa se concentra al frente del riel sobre la mesa (separada `0.40 m`), mientras que el controlador (`2.46 m`) y el bloque de alimentación (*breakers* y totalizador) quedan retirados de esa zona frontal para facilitar el acceso del operador.
+
 
 ## 2. Estación 3 — Ensamble con Yaskawa Motoman MH6
 
