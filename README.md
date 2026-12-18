@@ -647,6 +647,9 @@ La siguiente matriz define los casos funcionales correspondientes a la lógica i
 ---
 
 ## 6. Evidencias gráficas del repositorio
+## 6. Evidencias gráficas del repositorio
+
+[Ver video: Simulación y Control HMI — Estación 3 (Yaskawa Motoman MH6)](https://www.youtube.com/watch?v=g9G-Mj28mcY)
 
 Los recursos gráficos y evidencias visuales del proyecto se encuentran organizados en la carpeta `Images/`:
 
