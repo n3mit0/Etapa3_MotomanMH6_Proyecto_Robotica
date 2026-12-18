@@ -226,7 +226,43 @@ El siguiente plano-planta documenta la disposición espacial de referencia de la
 - **Aprovechamiento de la mesa:** ambos *fixtures* y su separación (`140 mm + 150 mm + 140 mm`) ocupan `430 mm × 200 mm` (`0.43 m × 0.20 m`), dejando un margen libre acumulado de `0.77 m` en el ancho y `0.40 m` en la profundidad de la mesa de `1.20 m × 0.60 m` (si se disponen centrados, quedan `~385 mm` libres a cada lado y `~200 mm` adelante y atrás).
 - **Zona de alcance del robot:** el plano-planta actual **no traza la envolvente cinemática ni el radio de alcance máximo** del Motoman MH6 (queda pendiente superponer el volumen de alcance real desde RoboDK/catálogo antes de un montaje físico). Operativamente, la zona de trabajo activa se concentra al frente del riel sobre la mesa (separada `0.40 m`), mientras que el controlador (`2.46 m`) y el bloque de alimentación (*breakers* y totalizador) quedan retirados de esa zona frontal para facilitar el acceso del operador.
 
+#### 1.3.2 Evaluación preliminar de riesgos e interbloqueos (para futuro despliegue físico)
 
+**Evaluación de riesgos asociada a la distribución:**
+
+| Zona / Peligro | Escenario de riesgo | Riesgo estimado | Medida de mitigación requerida antes de operar en físico |
+| :--- | :--- | :---: | :--- |
+| **Frente del robot y mesa** *(riel + `0.40 m` + mesa)* | Impacto o atrapamiento por movimiento del brazo a velocidad automática (`300 mm/s` en código) o desplazamiento sobre el riel. | **Alto** | Delimitación física (resguardos perimetrales o cortinas/escáneres de seguridad) y prohibición de acceso durante ciclos automáticos. |
+| **Zona posterior / eje externo** *(`1.15 m` atrás del riel)* | Interferencia mecánica o atrapamiento si el robot gira hacia atrás o se habilita el eje externo sin zona restringida. | **Alto** | Límites suaves/duros de eje en el controlador, validación de trayectoria en simulación y verificación de separación libre antes de energizar. |
+| **Mesa y *fixtures*** *(`140 × 200 mm`)* | Desplazamiento del soporte, colisión o sobreesfuerzo durante la inserción axial (`200.0 + d mm`, con `D_INICIAL = 18.0 mm`). | **Medio** | Anclaje rígido de mesa y *fixtures*, verificación dimensional de PVC de 1/2" y calibración progresiva de `d` a baja velocidad. |
+| **Efector final (`Gripper`)** | Caída o proyección de un tramo de tubo PVC durante el traslado o ante corte de energía/paro. | **Medio** | Validar fuerza y mecanismo de retención física ante pérdida de alimentación; mantener área despejada bajo la trayectoria. |
+| **Área de alimentación** *(controlador, breakers y totalizador)* | Riesgo eléctrico o energización accidental durante ajustes mecánicos o mantenimiento de *fixtures*. | **Alto** | Procedimiento de bloqueo y etiquetado (LOTO) en *breakers*/totalizador y acceso exclusivo por personal autorizado. |
+| **Operación HMI** *(`panel_grap_hmi.py`)* | Confundir el botón `STOP` en pantalla con un paro de emergencia cableado. | **Medio–Alto** | Señalización clara junto al puesto de operación y disponibilidad inmediata de E-Stop físico cableado. |
+
+**Interbloqueos: estado actual vs. requerimientos para despliegue físico:**
+
+| Tipo | Interbloqueo / Mecanismo | Estado | Función |
+| :--- | :--- | :---: | :--- |
+| **Lógico (software)** | Prioridad de `STOP` (`DI_STOP`) y frenado en movimiento (`STOP_EN_MOVIMIENTO = True`) | **Implementado (simulación)** | Sondea `DI_STOP` durante `MoveJ`/`MoveL` no bloqueantes, ejecuta `robot.Stop()` y corta la rutina activa. |
+| **Lógico (software)** | Enclavamiento `paro_activo` (`FAULT=1`, `WAIT=1`) | **Implementado (simulación)** | Bloquea nuevas órdenes `START` hasta liberar `STOP` y aplicar `RESET`. |
+| **Lógico (software)** | Retención de pieza ante paro | **Implementado (simulación)** | Al activarse `STOP`, no ejecuta `DetachAll` para evitar soltar la pieza en el aire. |
+| **Lógico (software)** | Recuperación segura con `HOME` | **Implementado (simulación)** | Permite retornar a `Home` tras liberar `STOP`, pero mantiene `FAULT=1` hasta ejecutar `RESET`. |
+| **Lógico (software)** | Validación de rutina y flancos (`0→1`) | **Implementado (simulación)** | Ignora `START` si `R1=0, R2=0` y evita redisparos por pulsos sostenidos en `START`, `HOME` y `RESET`. |
+| **Físico (hardware)** | Paro de emergencia cableado (**E-Stop**) | **Pendiente (futuro despliegue)** | Corta potencia a los servomotores directamente desde el circuito de seguridad del controlador. |
+| **Físico (hardware)** | Resguardo perimetral / enclavamiento de puerta o cortina de luz | **Pendiente (futuro despliegue)** | Interrumpe el modo automático al detectarse ingreso humano a la envolvente del robot. |
+| **Físico (hardware)** | Enclavamiento de riel y eje externo | **Pendiente (futuro despliegue)** | Impide movimientos simultáneos no coordinados o colisiones fuera del área frontal de la mesa. |
+| **Línea global** | *Handshaking* con Estaciones 2 y 4 (`REQ_IN`, `READY_IN`, `ACK`, `ZONE_CLEAR`) | **Propuesto (futuro despliegue)** | Evita colisiones en zonas de transferencia compartida cuando se integre la línea completa. |
+
+#### 1.3.3 Procedimiento de puesta en marcha, parada y recuperación (futuro despliegue físico en LabSIR)
+
+1. **Puesta en marcha:** verificar área frontal y posterior despejadas, *fixtures* anclados y sin obstáculos → confirmar *breakers* y totalizador habilitados bajo supervisión → energizar controlador → verificar `E-Stop` liberado y ausencia de fallas → comprobar en primera prueba en modo **TEACH** (`<= 250 mm/s`) la alineación de `Home`, `Target 2` y `Pieza` antes de pasar a automático y confirmar `IDLE=1`, `READY=1`.
+2. **Parada normal:** esperar a que finalice la rutina en curso (`DONE=1`, robot en `Home`) → pulsar **Terminar programa principal** en el HMI (`HMI_SALIR = 1`) → deshabilitar servos y cortar alimentación en el controlador/totalizador según protocolo de LabSIR.
+3. **Parada de emergencia y recuperación:** ante cualquier anomalía física, accionar el **E-Stop físico** (y no únicamente el `STOP` del HMI) → asegurar la celda y corregir la causa → liberar `E-Stop` y restaurar energía/servos → si se activó `STOP` lógico, liberarlo en el HMI → *(opcional)* ejecutar `HOME` para llevar el manipulador a posición segura → pulsar `RESET` para limpiar `FAULT` y volver a `READY=1`.
+
+> **ADVERTENCIA CRÍTICA DE SEGURIDAD (Para un futuro despliegue en robot real):**
+> 1. El robot **Yaskawa Motoman MH6** es un manipulador industrial estándar y **no** cuenta con certificación colaborativa para contacto humano. Debe mantenerse el área de trabajo despejada durante cualquier prueba física.
+> 2. El botón **STOP** por software en el HMI (`panel_grap_hmi.py`) y la señal `DI_STOP` en Python **NO reemplazan el paro de emergencia físico (E-Stop cableado)** del controlador Yaskawa (`DX100`, por confirmar en placa al desplegar).
+> 3. En caso de llevar el programa al laboratorio real (LabSIR) con presencia del laboratorista: ejecutar las primeras pruebas en modo **TEACH** a velocidad reducida (`<= 250 mm/s`) con hombre muerto (*deadman switch*) activo y supervisión docente.
 ## 2. Estación 3 — Ensamble con Yaskawa Motoman MH6
 
 **Archivo principal:** `RoboDK/proyecto_v2.py`.
