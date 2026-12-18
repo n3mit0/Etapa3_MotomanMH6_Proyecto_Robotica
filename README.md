@@ -541,8 +541,48 @@ La interfaz gráfica fue desarrollada en `tkinter` con widgets personalizados (`
 
 ### 4.2 Documentación técnica y verificación mecánica
 
-- **Planos acotados:** `[POR COMPLETAR: adjuntar planos técnicos acotados en PDF de Base for T, Base for pipe y Gripper]`.
-- **Verificación dimensional y esfuerzos:** `[POR COMPLETAR: medición real de diámetros de PVC 1/2", tolerancias de encaje, validación de d = 18.0 mm y sujeción del gripper]`.
+Los tres componentes diseñados para la Estación 3 cuentan con planos de detalle acotados en milímetros (exportables a PDF desde CAD). La verificación mecánica contrasta las cotas nominales de los planos con la geometría estándar de tubería comercial de **PVC de 1/2"** (norma NTC 382 / ASTM D1785, diámetro exterior nominal `Ø21,34 mm`) y con los parámetros de inserción configurados en `RoboDK/proyecto_v2.py`.
+
+#### 4.2.1 Planos acotados y resumen dimensional
+
+| Componente | Archivo CAD | Plano de referencia | Dimensiones generales (mm) | Cotas funcionales críticas (mm) |
+| :--- | :--- | :--- | :---: | :--- |
+| **Base de la receta (`Base for T`)** | `CAD/Base for T.step` | `Images/Base for T Drawing 1.png` *(PDF en `CAD/Planos/`)* | Placa `200 × 140` (`R5`) · Altura total `28,5` | Alojamiento central concéntrico: `Ø12,74` (interior), `Ø20,74` (centrado), `Ø28,74` (exterior); proyección del resalte `13` (`R3`); dos pines guía laterales de `8,95` de diámetro hasta `28,5` de altura total. |
+| **Base de los tubos (`Base for pipe`)** | `CAD/Base for pipe.step` | `Images/Base_Pipe Drawing 1.png` *(PDF en `CAD/Planos/`)* | Placa `200 × 140 × 3` (`R5`) · Altura total `19,8` | Collarín vertical: `Ø29,38` exterior, `Ø22,18` alojamiento de tubo, `Ø15,6` orificio central; altura útil del collarín `16,8` sobre la placa; radios de transición `R5`; geometría modular perimetral de `9,24`. |
+| **Efector final (`Gripper`)** | `CAD/Gripper.step` | `Images/gripper Drawing 1.png` *(PDF en `CAD/Planos/`)* | Base `40 × 40 × 10` (`R5`) · Altura total `28` | Mordaza en "C" de `18` de altura (`R5` en base, pared trasera de `7,25`): radio interior `R10,82` (`Ø21,64`), radio exterior `R12,82` (`Ø25,64`, pared elástica de `2,00`) y boca de entrada de `18,51`. Fijación: 2 taladros `Ø5,8` con avellanado `Ø9,75` (tornillería M5) y muesca frontal `R2,9` / `R4,88`. |
+
+<details>
+<summary>Ver planos técnicos acotados (Base for T, Base for pipe y Gripper)</summary>
+
+![Plano acotado — Base for T](Images/Base%20for%20T%20Drawing%201.png)
+
+![Plano acotado — Base for pipe](Images/Base_Pipe%20Drawing%201.png)
+
+![Plano acotado — Gripper](Images/gripper%20Drawing%201.png)
+
+</details>
+
+#### 4.2.2 Verificación dimensional, tolerancias con PVC de 1/2" y sujeción del gripper
+
+Tomando como referencia el diámetro exterior nominal de la tubería comercial de **PVC de 1/2"** (`Ø21,34 mm`, Pavco Wavin) y la geometría de los planos:
+
+| Interfaz mecánica | Cota en plano CAD | Referencia PVC 1/2" (nominal) | Medición real (pie de rey) | Holgura / Interferencia nominal | Criterio de ajuste |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Alojamiento tubo en `Base for pipe`** | `Ø22,18 mm` | `Ø21,34 mm` (OD tubo) | `[POR COMPLETAR: Ø real tubo]` | `+0,84 mm` diametral (`+0,42 mm`/lado) | **Ajuste deslizante holgado:** mantiene el tubo vertical y permite extracción axial sin atasco. |
+| **Centrado accesorio en `Base for T`** | `Ø20,74 mm` (resalte) / `Ø28,74 mm` (base) | `~Ø21,3 mm` (ID boca) / `~Ø27–28 mm` (OD boca) | `[POR COMPLETAR: Ø real accesorio]` | `~0,56 mm` holgura radial en centrado | **Guiado con antirotación:** el resalte de `13 mm` centra la boca y los pines de `8,95 mm` (`28,5 mm` de altura) restringen el giro durante la inserción. |
+| **Cavidad interior del `Gripper`** | `Ø21,64 mm` (`R10,82`) | `Ø21,34 mm` (OD tubo) | `[POR COMPLETAR: Ø real cavidad impresa]` | `+0,30 mm` diametral (`+0,15 mm`/lado) | **Asiento concéntrico:** abraza el tubo sin deformarlo una vez alojado. |
+| **Boca de entrada del `Gripper`** | `18,51 mm` | `Ø21,34 mm` (OD tubo) | `[POR COMPLETAR: abertura real impresa]` | `-2,83 mm` interferencia (`~1,42 mm`/lado) | **Retención elástica (*snap-fit*):** las paredes de `2,00 mm` flectan al entrar el tubo y lo retienen mecánicamente durante el traslado. |
+
+**Análisis de sujeción del `Gripper`:**
+- **Principio de agarre:** el efector final opera como una pinza elástica pasiva tipo "C" (*snap-fit*) de `18 mm` de altura de contacto. La boca de `18,51 mm` genera una interferencia de `2,83 mm` respecto al tubo de `Ø21,34 mm`, obligando a las paredes de `2,00 mm` de espesor a abrirse elásticamente al acoplar y cerrarse alrededor del tubo al quedar sentado en la cavidad de `Ø21,64 mm`.
+- **Resistencia estructural y montaje:** el nervio trasero de `7,25 mm` y los radios de acuerdo `R5` en la transición a la base de `10 mm` refuerzan la zona de mayor momento flector durante el acople y la inserción. Los dos orificios pasantes de `Ø5,8 mm` con avellanado `Ø9,75 mm` permiten fijación rígida con tornillos M5 a la placa adaptadora de la brida del Motoman MH6.
+- **Correspondencia con simulación:** en `RoboDK/proyecto_v2.py` este enganche mecánico se modela mediante `tool.AttachClosest()` y `tool.DetachAll(frame)` con pausas de estabilización de `0,5 s`. En un futuro despliegue físico deberá validarse la fatiga del polímero tras ciclos repetidos y la fuerza axial máxima de retención sin deslizamiento.
+
+#### 4.2.3 Validación del parámetro de encaje `d = 18.0 mm`
+
+- **Relación con la geometría de piezas y código:** en `proyecto_v2.py`, la subrutina `encajar()` ejecuta un desplazamiento lineal en el eje Z de la herramienta igual a `200.0 + d mm` (con `D_INICIAL = 18.0 mm`, tras haber levantado `Z_LEVANTAR = -200.0 mm`).
+- **Coherencia dimensional:** el valor inicial `d = 18.0 mm` es consistente con la profundidad típica de campana de los accesorios comerciales de PVC de 1/2" (`~16–19 mm`), con la altura útil de la mordaza del `Gripper` (`18 mm`) y con la profundidad del collarín de `Base_Pipe` (`16,8 mm`).
+- **Ajuste en operación:** dado que las uniones son desmontables (sin adhesivo) y presentan tolerancias propias tanto del PVC comercial como de la contracción en impresión 3D FDM, el parámetro `d` se expone en el HMI (`HMI_D`) para calibrar en vivo la profundidad exacta de encaje sin sobrecargar los soportes `Base for T` ni la muñeca del robot.
 
 ### 4.3 Modelos CAD y fabricación física (Impresión 3D)
 
