@@ -51,12 +51,11 @@
   - [4.1 Simulación en RoboDK](#41-simulación-en-robodk)
   - [4.2 Documentación técnica y verificación mecánica](#42-documentación-técnica-y-verificación-mecánica)
   - [4.3 Modelos CAD y fabricación física (Impresión 3D)](#43-modelos-cad-y-fabricación-física-impresión-3d)
-- [5. Pruebas y resultados](#5-pruebas-y-resultados)
-  - [5.1 Matriz de pruebas funcionales — Simulación Estación 3](#51-matriz-de-pruebas-funcionales--simulación-estación-3-yaskawa-motoman-mh6)
-  - [5.2 Indicadores de desempeño de la Estación 3](#52-indicadores-de-desempeño-de-la-estación-3-manual-vs-simulación-automatizada)
-- [6. Vídeos y evidencias](#6-vídeos-y-evidencias)
-- [7. Responsables y bitácora](#7-responsables-y-bitácora)
-- [Checklist de pendientes antes de la entrega](#checklist-de-pendientes-antes-de-la-entrega)
+- [5. Plan de pruebas funcionales (Simulación Estación 3)](#5-plan-de-pruebas-funcionales-simulación-estación-3)
+- [6. Evidencias gráficas del repositorio](#6-evidencias-gráficas-del-repositorio)
+- [7. Responsables y registro de hitos](#7-responsables-y-registro-de-hitos)
+  - [7.1 Matriz de responsabilidades (Estación 3)](#71-matriz-de-responsabilidades-estación-3)
+  - [7.2 Registro de hitos técnicos y lecciones aprendidas](#72-registro-de-hitos-técnicos-y-lecciones-aprendidas)
 
 ---
 
@@ -76,10 +75,10 @@ Las demás estaciones de la línea global (Estaciones 1, 2, 4 y Visión Artifici
 ## Objetivos
 
 - Diseñar, programar y simular de forma completa la lógica de control *Pick & Place* y ensamblaje de la **Estación 3** para el robot **Yaskawa Motoman MH6** en RoboDK (Python).
-- Implementar una arquitectura de entradas/salidas digitales (E/S) con abstracción entre entorno simulado y controlador real (`DX100`), incluyendo manejo seguro de paro (`STOP`), recuperación (`HOME`) y reinicio (`RESET`).
+- Implementar una arquitectura de entradas/salidas digitales (E/S) con abstracción entre entorno simulado y controlador real Yaskawa, incluyendo manejo seguro de paro (`STOP`), recuperación (`HOME`) y reinicio (`RESET`).
 - Desarrollar una interfaz humano-máquina (**HMI local**) en `tkinter` conectada en tiempo real con RoboDK, diseñada para ser intuitiva para el operador y visualmente armoniosa con las piezas físicas impresas en 3D (paleta blanco y lila).
 - Diseñar en CAD y fabricar físicamente mediante impresión 3D el efector final (`Gripper`) y los soportes (*fixtures*) requeridos para la sujeción repetible de tubería y accesorios de PVC de 1/2".
-- Documentar procedimientos, pruebas en simulación, evidencias y arquitectura de coordinación preparada para una futura integración con las demás estaciones de la línea LabSIR.
+- Documentar procedimientos, verificación mecánica, evidencias y arquitectura de coordinación preparada para una futura integración con las demás estaciones de la línea LabSIR.
 
 ---
 
@@ -129,7 +128,7 @@ Las demás estaciones de la línea global (Estaciones 1, 2, 4 y Visión Artifici
 - **Nombre completo:** Luis Felipe Vargas Bernal
 - **Carrera:** Ingeniería Mecatrónica
 - **Correo institucional:** luvargasbe@unal.edu.co
-- **Usuario de GitHub:** felipeVargas18
+- **Usuario de GitHub:** [felipeVargas18](https://github.com/felipeVargas18)
 - **Rol en el equipo:** Control y operación del manipulador
 - **Intereses:** Control, sensores y actuadores, automatización, robótica industrial, electrónica
 - **Descripción breve:**  
@@ -153,16 +152,20 @@ Etapa3_MotomanMH6_Proyecto_Robotica/
 │   ├── Base for T.step                          # Archivo .step de la base de la receta
 │   ├── Base for pipe.step                       # Archivo .step de la base de los tubos
 │   └── Gripper.step                             # Archivo .step del gripper
-└── Images/                                      # Imágenes, capturas de simulación y recursos gráficos
+└── Images/                                      # Imágenes, capturas de simulación, planos y recursos gráficos
     ├── hmi.png                                  # Captura de la interfaz HMI local
     ├── frames.png                               # Vista de sistemas de referencia en RoboDK
     ├── robodk_frames_targets.png                # Árbol de frames y targets en RoboDK
-    ├── resultado_baseT.jpeg                     # Resultado físico base de la receta
-    ├── resultado_pipe.jpeg                      # Resultado físico base del tubo
-    ├── resultado_gripper.jpeg                   # Resultado físico gripper
-    ├── te_icon.png                              # Icono Te (receta 1)
-    ├── codo_icon.png                            # Icono codo (receta 2)
-    └── union_icon.png                           # Icono unión (receta 3)
+    ├── plano_planta_estacion3.jpeg              # Plano-planta de distribución de la Estación 3
+    ├── Base for T Drawing 1.png                 # Plano técnico acotado de la base de la receta
+    ├── Base_Pipe Drawing 1.png                  # Plano técnico acotado de la base de los tubos
+    ├── gripper Drawing 1.png                    # Plano técnico acotado del efector final (gripper)
+    ├── resultado_baseT.jpeg                     # Resultado físico impreso en 3D: base de la receta
+    ├── resultado_pipe.jpeg                      # Resultado físico impreso en 3D: base de los tubos
+    ├── resultado_gripper.jpeg                   # Resultado físico impreso en 3D: gripper
+    ├── te_icon.png                              # Icono Te (rutina 1)
+    ├── union_icon.png                           # Icono unión (rutina 2)
+    └── codo_icon.png                            # Icono codo (rutina 3)
 ```
 
 ---
@@ -179,11 +182,11 @@ La línea global está concebida para operar sobre accesorios comerciales de **P
 La **Estación 3** participa directamente en las recetas del **Modo E**:
 
 | Código | Resultado | Criterio de finalización | Cobertura en Estación 3 |
-| :---: | :--- | :--- | :---: |
+| :---: | :--- | :--- | :--- |
 | `C0` | Lote de accesorios clasificados | Accesorios identificados, orientados y distribuidos sin inserción. | No aplica (Estaciones 1, 2 y 4) |
-| `E1` | Ensamble lineal | Dos tramos cortos de tubo montados en extremos opuestos de una unión recta. | **Rutina 2** (`proyecto_v2.py`) |
-| `E2` | Ensamble en L | Dos tramos montados en un codo con la orientación especificada por la receta. | **Rutina 3** (`proyecto_v2.py`) |
-| `E3` | Ensamble en T | Dos o tres tramos montados en una conexión T, según el útil definido. | **Rutina 1** (`proyecto_v2.py`) |
+| `E1` | Ensamble lineal | Dos tramos cortos de tubo montados en extremos opuestos de una unión recta. | **Rutina 2** (`proyecto_v2.py` — inserción de un tramo en `Target arriba`; inserción bilateral comentada en código) |
+| `E2` | Ensamble en L | Dos tramos montados en un codo con la orientación especificada por la receta. | **Rutina 3** (`proyecto_v2.py` — inserción en `Target izq`) |
+| `E3` | Ensamble en T | Dos o tres tramos montados en una conexión T, según el útil definido. | **Rutina 1** (`proyecto_v2.py` — inserción bilateral en `Target izq` y `Target der`) |
 
 ### 1.2 Ubicación de la Estación 3 en el flujo de la línea
 
@@ -224,7 +227,7 @@ El siguiente plano-planta documenta la disposición espacial de referencia de la
 
 **Ocupación de la mesa y zona de alcance:**
 - **Aprovechamiento de la mesa:** ambos *fixtures* y su separación (`140 mm + 150 mm + 140 mm`) ocupan `430 mm × 200 mm` (`0.43 m × 0.20 m`), dejando un margen libre acumulado de `0.77 m` en el ancho y `0.40 m` en la profundidad de la mesa de `1.20 m × 0.60 m` (si se disponen centrados, quedan `~385 mm` libres a cada lado y `~200 mm` adelante y atrás).
-- **Zona de alcance del robot:** el plano-planta actual **no traza la envolvente cinemática ni el radio de alcance máximo** del Motoman MH6 (queda pendiente superponer el volumen de alcance real desde RoboDK/catálogo antes de un montaje físico). Operativamente, la zona de trabajo activa se concentra al frente del riel sobre la mesa (separada `0.40 m`), mientras que el controlador (`2.46 m`) y el bloque de alimentación (*breakers* y totalizador) quedan retirados de esa zona frontal para facilitar el acceso del operador.
+- **Zona de alcance del robot:** el plano-planta actual **no traza la envolvente cinemática ni el radio de alcance máximo** del Motoman MH6 (deberá superponerse el volumen de alcance real desde RoboDK/catálogo antes de un montaje físico). Operativamente, la zona de trabajo activa se concentra al frente del riel sobre la mesa (separada `0.40 m`), mientras que el controlador (`2.46 m`) y el bloque de alimentación (*breakers* y totalizador) quedan retirados de esa zona frontal para facilitar el acceso del operador.
 
 #### 1.3.2 Evaluación preliminar de riesgos e interbloqueos (para futuro despliegue físico)
 
@@ -248,21 +251,24 @@ El siguiente plano-planta documenta la disposición espacial de referencia de la
 | **Lógico (software)** | Retención de pieza ante paro | **Implementado (simulación)** | Al activarse `STOP`, no ejecuta `DetachAll` para evitar soltar la pieza en el aire. |
 | **Lógico (software)** | Recuperación segura con `HOME` | **Implementado (simulación)** | Permite retornar a `Home` tras liberar `STOP`, pero mantiene `FAULT=1` hasta ejecutar `RESET`. |
 | **Lógico (software)** | Validación de rutina y flancos (`0→1`) | **Implementado (simulación)** | Ignora `START` si `R1=0, R2=0` y evita redisparos por pulsos sostenidos en `START`, `HOME` y `RESET`. |
-| **Físico (hardware)** | Paro de emergencia cableado (**E-Stop**) | **Pendiente (futuro despliegue)** | Corta potencia a los servomotores directamente desde el circuito de seguridad del controlador. |
-| **Físico (hardware)** | Resguardo perimetral / enclavamiento de puerta o cortina de luz | **Pendiente (futuro despliegue)** | Interrumpe el modo automático al detectarse ingreso humano a la envolvente del robot. |
-| **Físico (hardware)** | Enclavamiento de riel y eje externo | **Pendiente (futuro despliegue)** | Impide movimientos simultáneos no coordinados o colisiones fuera del área frontal de la mesa. |
-| **Línea global** | *Handshaking* con Estaciones 2 y 4 (`REQ_IN`, `READY_IN`, `ACK`, `ZONE_CLEAR`) | **Propuesto (futuro despliegue)** | Evita colisiones en zonas de transferencia compartida cuando se integre la línea completa. |
+| **Físico (hardware)** | Paro de emergencia cableado (**E-Stop**) | **Requerido (futuro despliegue)** | Corta potencia a los servomotores directamente desde el circuito de seguridad del controlador. |
+| **Físico (hardware)** | Resguardo perimetral / enclavamiento de puerta o cortina de luz | **Requerido (futuro despliegue)** | Interrumpe el modo automático al detectarse ingreso humano a la envolvente del robot. |
+| **Físico (hardware)** | Enclavamiento de riel y eje externo | **Requerido (futuro despliegue)** | Impide movimientos simultáneos no coordinados o colisiones fuera del área frontal de la mesa. |
+| **Línea global** | *Handshaking* con Estaciones 2 y 4 (`REQ_IN`, `READY_IN`, `ACK_IN`, `ZONE_CLEAR_IN`, `REQ_OUT`, `READY_NEXT`, `ACK_NEXT`, `ZONE_CLEAR_OUT`) | **Propuesto (futuro despliegue)** | Evita colisiones en zonas de transferencia compartida cuando se integre la línea completa. |
 
 #### 1.3.3 Procedimiento de puesta en marcha, parada y recuperación (futuro despliegue físico en LabSIR)
 
-1. **Puesta en marcha:** verificar área frontal y posterior despejadas, *fixtures* anclados y sin obstáculos → confirmar *breakers* y totalizador habilitados bajo supervisión → energizar controlador → verificar `E-Stop` liberado y ausencia de fallas → comprobar en primera prueba en modo **TEACH** (`<= 250 mm/s`) la alineación de `Home`, `Target 2` y `Pieza` antes de pasar a automático y confirmar `IDLE=1`, `READY=1`.
+1. **Puesta en marcha:** verificar área frontal y posterior despejadas, *fixtures* anclados y sin obstáculos → confirmar *breakers* y totalizador habilitados bajo supervisión → energizar controlador → verificar `E-Stop` liberado y ausencia de fallas → comprobar en primera prueba en modo **TEACH** (`<= 250 mm/s`, reduciendo `VELOCIDAD_MM_S` en el programa) la alineación de `Home`, `Target 2` y `Pieza` antes de pasar a automático y confirmar `IDLE=1`, `READY=1`.
 2. **Parada normal:** esperar a que finalice la rutina en curso (`DONE=1`, robot en `Home`) → pulsar **Terminar programa principal** en el HMI (`HMI_SALIR = 1`) → deshabilitar servos y cortar alimentación en el controlador/totalizador según protocolo de LabSIR.
 3. **Parada de emergencia y recuperación:** ante cualquier anomalía física, accionar el **E-Stop físico** (y no únicamente el `STOP` del HMI) → asegurar la celda y corregir la causa → liberar `E-Stop` y restaurar energía/servos → si se activó `STOP` lógico, liberarlo en el HMI → *(opcional)* ejecutar `HOME` para llevar el manipulador a posición segura → pulsar `RESET` para limpiar `FAULT` y volver a `READY=1`.
 
 > **ADVERTENCIA CRÍTICA DE SEGURIDAD (Para un futuro despliegue en robot real):**
 > 1. El robot **Yaskawa Motoman MH6** es un manipulador industrial estándar y **no** cuenta con certificación colaborativa para contacto humano. Debe mantenerse el área de trabajo despejada durante cualquier prueba física.
 > 2. El botón **STOP** por software en el HMI (`panel_grap_hmi.py`) y la señal `DI_STOP` en Python **NO reemplazan el paro de emergencia físico (E-Stop cableado)** del controlador Yaskawa (`DX100`, por confirmar en placa al desplegar).
-> 3. En caso de llevar el programa al laboratorio real (LabSIR) con presencia del laboratorista: ejecutar las primeras pruebas en modo **TEACH** a velocidad reducida (`<= 250 mm/s`) con hombre muerto (*deadman switch*) activo y supervisión docente.
+> 3. En caso de llevar el programa al laboratorio real (LabSIR) con presencia del laboratorista: reducir `VELOCIDAD_MM_S` (definida en `300 mm/s` para simulación) a `<= 250 mm/s` y ejecutar las primeras pruebas en modo **TEACH** con hombre muerto (*deadman switch*) activo y supervisión docente.
+
+---
+
 ## 2. Estación 3 — Ensamble con Yaskawa Motoman MH6
 
 **Archivo principal:** `RoboDK/proyecto_v2.py`.
@@ -270,7 +276,7 @@ El siguiente plano-planta documenta la disposición espacial de referencia de la
 ### 2.1 Equipos y alcance implementado
 
 - **Robot principal:** Yaskawa Motoman MH6 `"El Chambeador"` (validado mediante simulación completa en RoboDK).
-- **Controlador físico objetivo:** Yaskawa `DX100` *(sin implementación física por ausencia del laboratorista; código preparado con abstracción de E/S)*.
+- **Controlador físico objetivo:** Yaskawa `DX100` *(por confirmar en placa al desplegar; sin implementación física por ausencia del laboratorista, con capa de abstracción de E/S lista en código)*.
 - **Robot auxiliar previsto:** PhantomX Pincher X100 (`P3`) — **no integrado** por falta de respuesta del equipo responsable; la sujeción de la pieza base y de los tubos se resuelve mediante *fixtures* fijos impresos en 3D.
 - **Herramienta (efector final):** `Gripper` (definido en código como `NOMBRE_TOOL = "Gripper"`, con respaldo automático a la herramienta vinculada al robot; en simulación utiliza `tool.AttachClosest()` para agarre y `tool.DetachAll(frame)` para liberación).
 - **Software:** RoboDK y Python 3.10+ (`robodk`, `tkinter`).
@@ -282,9 +288,9 @@ La estación ejecuta la toma (*pick*) de tubos desde un puesto fijo (`Target 2`)
 | Código (`R2 R1`) | Valor `rutina = R1 \| (R2 << 1)` | Nombre en código (`NOMBRES_RUTINAS`) | Receta global asociada | Comportamiento **real** en `proyecto_v2.py` |
 | :---: | :---: | :--- | :---: | :--- |
 | `0 0` | `0` | Ninguna | — | `START` se ignora y se registra aviso en el log. |
-| `0 1` | `1` | T y dos tubos | `E3` | Coloca tubo en `Target izq`, luego en `Target der` y regresa a `Home`. |
-| `1 0` | `2` | Unión | `E1` | Coloca tubo en `Target arriba` y regresa a `Home`. |
-| `1 1` | `3` | Codo con ajuste a la izquierda | `E2` | Coloca tubo en `Target izq` y regresa a `Home`. |
+| `0 1` | `1` | T y dos tubos | `E3` | Coloca un tubo en `Target izq`, luego otro en `Target der` y regresa a `Home`. |
+| `1 0` | `2` | Unión | `E1` | Coloca un tubo en `Target arriba` y regresa a `Home` *(las llamadas a `Target izq` y `Target der` permanecen comentadas en el código)*. |
+| `1 1` | `3` | Codo con ajuste a la izquierda | `E2` | Coloca un tubo en `Target izq` y regresa a `Home`. |
 
 ### 2.3 Sistemas de referencia (Frames y Targets) y parámetros
 
@@ -292,7 +298,7 @@ La estación ejecuta la toma (*pick*) de tubos desde un puesto fijo (`Target 2`)
 
 ![Árbol de frames y targets en RoboDK](Images/robodk_frames_targets.png)
 
-Para evitar ambigüedad de nombres en la estación (existe otro `Target 2` dentro del sub-frame `Pieza`), la función `get_target_en_frame()` busca cada target **únicamente entre los hijos directos** de su frame padre:
+Dado que en la estación virtual existe un `Target 2` adicional en desuso dentro del sub-frame `Pieza`, la función `get_target_en_frame()` busca cada target activo **únicamente entre los hijos directos** de su frame padre para evitar ambigüedades:
 
 | Frame padre | Ítem | Tipo | Función en la estación |
 | :--- | :--- | :--- | :--- |
@@ -309,14 +315,14 @@ Para evitar ambigüedad de nombres en la estación (existe otro `Target 2` dentr
   - Bajada para agarre: `Z_AGARRE = +40.0 mm` (y subida `-40.0 mm`).
   - Levantamiento/retirada: `Z_LEVANTAR = -200.0 mm`.
   - Encaje: `200.0 + d` mm, con `D_INICIAL = 18.0 mm` (modificable en vivo desde el HMI mediante `HMI_D`).
-- Velocidad lineal: `VELOCIDAD_MM_S = 300 mm/s` | Blending/rounding: `ROUNDING_MM = 5 mm`.
-- Vigilancia de paro en movimiento: `STOP_EN_MOVIMIENTO = True` (emplea movimientos no bloqueantes `blocking=False` + sondeo con `robot.Busy()` + frenado inmediato con `robot.Stop()`).
+- Velocidad lineal: `VELOCIDAD_MM_S = 300 mm/s` *(reducir a `<= 250 mm/s` en pruebas iniciales sobre robot físico en modo TEACH)* | Blending/rounding: `ROUNDING_MM = 5 mm`.
+- Vigilancia de paro en movimiento: `STOP_EN_MOVIMIENTO = True` (emplea movimientos no bloqueantes `blocking=False` + sondeo con `robot.Busy()` cada `0.02 s` + frenado inmediato con `robot.Stop()`).
 
 ### 2.4 Arquitectura y simulación de E/S (Simulación vs. Controlador real)
 
 El controlador selecciona automáticamente el modo de E/S evaluando `RDK.RunMode() == RUNMODE_SIMULATE`:
 - **En simulación (modo validado en este proyecto):** `leer_di()` lee `RDK.getParam("DI_<nombre>")`; `escribir_do()` actualiza `robot.setDO()` y refleja el valor en `RDK.setParam("DO_<nombre>", bit)`.
-- **En controlador real (preparado para futuro despliegue en `DX100`):** opera directamente mediante `robot.getDI()` y `robot.setDO()`.
+- **En controlador real (preparado para futuro despliegue):** opera directamente mediante `robot.getDI()` y `robot.setDO()`.
 - **Conversión segura (`a_bit`):** convierte cadenas (`""`, `"0"`, `"0.0"`, `"1"`, `"1.0"`) a `0` o `1` numérico, evitando el error de Python de evaluar la cadena `"0"` como verdadera.
 
 ```mermaid
@@ -333,7 +339,7 @@ flowchart LR
     end
 
     subgraph REAL["Entorno Real (Preparado - No ejecutado por ausencia de laboratorista)"]
-        CTRL["Controlador Yaskawa DX100<br/>E/S físicas (getDI / setDO)"]
+        CTRL["Controlador Yaskawa (ej. DX100)<br/>E/S físicas (getDI / setDO)"]
         ROB_REAL["Robot Motoman MH6 Real"]
     end
 
@@ -346,7 +352,7 @@ flowchart LR
     CTRL -.-> ROB_REAL
 ```
 
-| Señal | Tipo | N.º controlador (configurado) | Parámetro simulación | Comportamiento | Descripción |
+| Señal | Tipo | N.º lógico en código (referencia) | Parámetro simulación | Comportamiento | Descripción |
 | :--- | :--- | :---: | :--- | :--- | :--- |
 | `START` | Entrada | 1 | `DI_START` | Flanco (`0→1`) | Inicia rutina seleccionada si el robot está parado y sin paro activo. |
 | `STOP` | Entrada | 2 | `DI_STOP` | Nivel (interrupción) | Frena el robot (`robot.Stop()`), corta rutina y enclava `paro_activo`. |
@@ -367,7 +373,7 @@ flowchart LR
 ```mermaid
 flowchart TD
     INI(["Inicio: inicializar E/S y parámetros"]) --> LOOP{"¿HMI_SALIR == 1?"}
-    LOOP -- Sí --> FIN(["Detener robot y terminar"])
+    LOOP -- Sí --> FIN(["robot.Stop, RUN=0, READY=0, IDLE=1<br/>Estado: Programa detenido"])
     LOOP -- No --> LEER["Leer STOP, START, HOME, RESET y detectar flancos"]
     LEER --> CHK_STOP{"¿STOP == 1?"}
     CHK_STOP -- Sí --> PARO["robot.Stop, paro_activo=True<br/>RUN=0, READY=0, IDLE=0, FAULT=1, WAIT=1"]
@@ -375,7 +381,10 @@ flowchart TD
     CHK_STOP -- No --> CHK_RST{"¿Flanco RESET?"}
     CHK_RST -- Sí --> RST["paro_activo=False<br/>DONE=0, FAULT=0, WAIT=0, IDLE=1, READY=1"] --> PAUSA
     CHK_RST -- No --> CHK_HOME{"¿Flanco HOME?"}
-    CHK_HOME -- Sí --> EJ_HOME["Ejecutar MoveJ Home<br/>vigilando STOP"] --> PAUSA
+    CHK_HOME -- Sí --> EJ_HOME["Ejecutar MoveJ Home<br/>vigilando STOP"]
+    EJ_HOME --> OK_H{"¿Terminó sin STOP?"}
+    OK_H -- Sí --> PAUSA
+    OK_H -- No --> PARO
     CHK_HOME -- No --> CHK_START{"¿Flanco START?"}
     CHK_START -- No --> PAUSA
     CHK_START -- Sí --> CHK_P{"¿paro_activo?"}
@@ -403,7 +412,7 @@ flowchart TD
     I --> J["encajar: MoveL Tool Z +(200 + d) mm"]
     J --> K["soltar: WAIT=1, pausa 0.5s, DetachAll(Mesa), WAIT=0"]
     K --> L["levantar: MoveL Tool Z -200 mm"]
-    L --> M(["Fin colocar_pieza"])
+    L --> M(["Fin colocar_pieza<br/>(correr_rutina ejecuta MoveJ Home al final)"])
 ```
 
 #### Tratamiento de fallas ante `STOP`
@@ -416,14 +425,14 @@ flowchart TD
     EX --> ACT["paro_activo = True<br/>RUN=0, READY=0, IDLE=0, FAULT=1, WAIT=1<br/>Nota: NO ejecuta DetachAll -> la pieza no se suelta"]
     ACT --> LIB["Operador libera botón STOP"]
     LIB --> REC{"¿Recuperación?"}
-    REC -- HOME --> H["MoveJ Home<br/>Al terminar sigue FAULT=1 hasta RESET"] --> REC
+    REC -- HOME --> H["MoveJ Home<br/>Al terminar sigue FAULT=1, WAIT=1 hasta RESET"] --> REC
     REC -- RESET --> RES["paro_activo=False, FAULT=0, WAIT=0<br/>IDLE=1, READY=1, DONE=0"]
     RES --> LISTO(["Listo para nuevo START"])
 ```
 
 ### 2.6 Instrucciones de ejecución (Estación 3)
 
-**Requisitos:** Python 3.10+ (usa `match/case`), RoboDK instalado y paquete `robodk`.
+**Requisitos:** Python 3.10+ (usa `match/case`), RoboDK instalado y paquete `robodk`. Ejecutar los comandos desde la **carpeta raíz del repositorio** (`Etapa3_MotomanMH6_Proyecto_Robotica/`).
 
 1. Instalar la API de RoboDK:
    ```bash
@@ -452,9 +461,9 @@ flowchart TD
 | Estado | Salida en código | Comportamiento actual en `proyecto_v2.py` | Correspondencia |
 | :--- | :--- | :--- | :--- |
 | `IDLE` | `DO_IDLE` | `1` al iniciar, al terminar sin paro, tras `RESET` y al cerrar. `0` durante movimiento o paro. | **Cumple**. |
-| `READY` | `DO_READY` | `1` solo cuando el robot está parado y sin `paro_activo`. `0` durante `RUN` o tras `STOP`. | **Cumple**. |
+| `READY` | `DO_READY` | `1` solo cuando el robot está parado y sin `paro_activo`. `0` durante `RUN`, tras `STOP` o al cerrar. | **Cumple**. |
 | `RUN` | `DO_RUN` | `1` mientras ejecuta rutina o movimiento `HOME`. `0` al finalizar o ante `STOP`. | **Cumple**. |
-| `WAIT` | `DO_WAIT` | `1` en pausas de `0.5 s` de `agarrar()`/`soltar()` y tras `STOP` esperando `RESET`. | **Parcial:** falta espera de transferencia externa. |
+| `WAIT` | `DO_WAIT` | `1` en pausas de `0.5 s` de `agarrar()`/`soltar()` y tras `STOP` esperando `RESET` *(en el HMI se etiqueta como espera de acuse/agarre/liberación)*. | **Parcial:** falta espera de transferencia externa y desacoplarlo de `FAULT`. |
 | `FAULT` | `DO_FAULT` | `1` al activar `STOP` (enclavado en `paro_activo = True`) hasta `RESET`. | **Aproximado:** no incluye sensores de falla de agarre o timeout. |
 | `DONE` | `DO_DONE` | `1` al completar rutina sin interrupciones; se limpia al iniciar otra rutina o con `RESET`. | **Cumple**. |
 
@@ -469,9 +478,10 @@ stateDiagram-v2
     READY --> WAIT : [Propuesto] Solicitud de pieza a Estación 2
     WAIT --> RUN : [Propuesto] Acuse pieza presente + zona libre
     READY --> RUN : START (flanco) con rutina != 0 [Implementado]
-    RUN --> DONE : Rutina completada [Implementado]
+    RUN --> DONE : Rutina completada (DONE=1, IDLE=1, READY=1) [Implementado]
     DONE --> WAIT : [Propuesto] Solicitud de entrega a Estación 4
-    DONE --> READY : RESET o nuevo START [Implementado]
+    DONE --> READY : RESET [Implementado]
+    DONE --> RUN : Nuevo START (flanco) con rutina != 0 [Implementado]
     READY --> FAULT : STOP activo [Implementado]
     RUN --> FAULT : STOP en movimiento [Implementado] / Falla [Propuesto]
     WAIT --> FAULT : STOP / Timeout [Propuesto]
@@ -489,8 +499,8 @@ sequenceDiagram
     E2->>E3: 1. Solicitud de entrega (REQ_IN = 1)
     E3->>E2: 2. Confirmación estación libre (READY_IN = 1)
     E2->>E3: 3. Transferencia de pieza
-    E3->>E2: 4. Acuse de pieza presente (ACK_PIECE = 1)
-    E2->>E3: 5. Liberación de zona (ZONE_CLEAR = 1)
+    E3->>E2: 4. Acuse de pieza presente (ACK_IN = 1)
+    E2->>E3: 5. Liberación de zona (ZONE_CLEAR_IN = 1)
 
     Note over E3: Ejecución de rutina (RUN=1 -> DONE=1)
 
@@ -507,7 +517,7 @@ sequenceDiagram
 La interfaz gráfica fue desarrollada en `tkinter` con widgets personalizados (`BarraProgresoRedondeada`, `BotonRedondeado`), pulsos de comando de `400 ms` (`PULSO_MS`) y ciclo de actualización cada `150 ms` (`REFRESCO_MS`).
 
 **Enfoque de diseño y experiencia de operador:**
-- **Claridad operativa:** se estructuró la pantalla con jerarquía visual limpia, iconos ilustrativos por receta (`te_icon.png`, `codo_icon.png`, `union_icon.png`), indicadores LED con halo luminoso y un registro de eventos cronológico para que cualquier operador pueda entender el estado de la estación de un vistazo y operarla sin ambigüedades.
+- **Claridad operativa:** se estructuró la pantalla con jerarquía visual limpia, iconos ilustrativos por receta (`te_icon.png`, `union_icon.png`, `codo_icon.png`), indicadores LED con halo luminoso y un registro de eventos cronológico para que cualquier operador pueda entender el estado de la estación de un vistazo y operarla sin ambigüedades.
 - **Identidad estética:** se cuidó el acabado visual (bordes redondeados, contraste legible y distribución equilibrada) empleando una **paleta de colores en blanco y lila** diseñada específicamente para combinar con las piezas físicas impresas en 3D del proyecto, logrando coherencia visual entre el entorno físico y el software de control.
 
 ![HMI local de la Estación 3](Images/hmi.png)
@@ -526,7 +536,7 @@ La interfaz gráfica fue desarrollada en `tkinter` con widgets personalizados (`
 | `Terminar programa principal` | Botón con confirmación | `HMI_SALIR` | Detiene de forma ordenada el bucle de `proyecto_v2.py`. |
 
 **Procedimiento de operación:**
-1. **Operación normal:** verificar `IDLE` y `READY` encendidos → seleccionar rutina → ajustar `d` si aplica → pulsar `START` → esperar estado *Terminado* y LED `DONE`.
+1. **Operación normal:** verificar `IDLE` y `READY` encendidos → seleccionar rutina → si aplica, ajustar `d` y pulsar **Aplicar d** → pulsar `START` → esperar estado *Terminado* y LED `DONE`.
 2. **Recuperación tras `STOP`:** clic en `STOP` (enciende `FAULT` y `WAIT`) → resolver causa → clic en `STOP` para liberar → *(opcional)* `HOME` → `RESET` (enciende `IDLE`/`READY`) → listo para nuevo `START`.
 
 ---
@@ -537,19 +547,19 @@ La interfaz gráfica fue desarrollada en `tkinter` con widgets personalizados (`
 
 1. Cargar `RoboDK/proyecto.rdk`.
 2. Verificar en el árbol: robot **Yaskawa Motoman MH6**, herramienta `Gripper`, frame `Mesa` (`Home`, `Target 2`, sub-frame `Pieza`) y targets hijos de `Pieza` (`Target izq`, `Target der`, `Target arriba`).
-3. Confirmar modo **Simular** (clic derecho sobre `proyecto_v2` → *Ejecutar en el robot* desmarcado).
+3. Confirmar modo **Simular** (si el script se ejecuta desde el árbol de RoboDK, verificar en clic derecho sobre `proyecto_v2` que la opción *Ejecutar en el robot* esté desmarcada).
 
 ### 4.2 Documentación técnica y verificación mecánica
 
-Los tres componentes diseñados para la Estación 3 cuentan con planos de detalle acotados en milímetros (exportables a PDF desde CAD). La verificación mecánica contrasta las cotas nominales de los planos con la geometría estándar de tubería comercial de **PVC de 1/2"** (norma NTC 382 / ASTM D1785, diámetro exterior nominal `Ø21,34 mm`) y con los parámetros de inserción configurados en `RoboDK/proyecto_v2.py`.
+Los tres componentes diseñados para la Estación 3 cuentan con planos técnicos acotados en milímetros. La verificación mecánica contrasta las cotas nominales de los planos con la geometría estándar de tubería comercial de **PVC de 1/2"** (norma NTC 382 / ASTM D1785, diámetro exterior nominal `Ø21,34 mm`) y con los parámetros de inserción configurados en `RoboDK/proyecto_v2.py`.
 
 #### 4.2.1 Planos acotados y resumen dimensional
 
 | Componente | Archivo CAD | Plano de referencia | Dimensiones generales (mm) | Cotas funcionales críticas (mm) |
 | :--- | :--- | :--- | :---: | :--- |
-| **Base de la receta (`Base for T`)** | `CAD/Base for T.step` | `Images/Base for T Drawing 1.png` *(PDF en `CAD/Planos/`)* | Placa `200 × 140` (`R5`) · Altura total `28,5` | Alojamiento central concéntrico: `Ø12,74` (interior), `Ø20,74` (centrado), `Ø28,74` (exterior); proyección del resalte `13` (`R3`); dos pines guía laterales de `8,95` de diámetro hasta `28,5` de altura total. |
-| **Base de los tubos (`Base for pipe`)** | `CAD/Base for pipe.step` | `Images/Base_Pipe Drawing 1.png` *(PDF en `CAD/Planos/`)* | Placa `200 × 140 × 3` (`R5`) · Altura total `19,8` | Collarín vertical: `Ø29,38` exterior, `Ø22,18` alojamiento de tubo, `Ø15,6` orificio central; altura útil del collarín `16,8` sobre la placa; radios de transición `R5`; geometría modular perimetral de `9,24`. |
-| **Efector final (`Gripper`)** | `CAD/Gripper.step` | `Images/gripper Drawing 1.png` *(PDF en `CAD/Planos/`)* | Base `40 × 40 × 10` (`R5`) · Altura total `28` | Mordaza en "C" de `18` de altura (`R5` en base, pared trasera de `7,25`): radio interior `R10,82` (`Ø21,64`), radio exterior `R12,82` (`Ø25,64`, pared elástica de `2,00`) y boca de entrada de `18,51`. Fijación: 2 taladros `Ø5,8` con avellanado `Ø9,75` (tornillería M5) y muesca frontal `R2,9` / `R4,88`. |
+| **Base de la receta (`Base for T`)** | `CAD/Base for T.step` | `Images/Base for T Drawing 1.png` | Placa `200 × 140` (`R5`) · Altura total `28,5` | Alojamiento central concéntrico: `Ø12,74` (interior), `Ø20,74` (centrado), `Ø28,74` (exterior); proyección del resalte `13` (`R3`); dos pines guía laterales de `8,95` de diámetro hasta `28,5` de altura total. |
+| **Base de los tubos (`Base for pipe`)** | `CAD/Base for pipe.step` | `Images/Base_Pipe Drawing 1.png` | Placa `200 × 140 × 3` (`R5`) · Altura total `19,8` | Collarín vertical: `Ø29,38` exterior, `Ø22,18` alojamiento de tubo, `Ø15,6` orificio central; altura útil del collarín `16,8` sobre la placa; radios de transición `R5`; geometría modular perimetral de `9,24`. |
+| **Efector final (`Gripper`)** | `CAD/Gripper.step` | `Images/gripper Drawing 1.png` | Base `40 × 40 × 10` (`R5`) · Altura total `28` | Mordaza en "C" de `18` de altura (`R5` en base, pared trasera de `7,25`): radio interior `R10,82` (`Ø21,64`), radio exterior `R12,82` (`Ø25,64`, pared elástica de `2,00`) y boca de entrada de `18,51`. Fijación: 2 taladros `Ø5,8` con avellanado `Ø9,75` (tornillería M5) y muesca frontal `R2,9` / `R4,88`. |
 
 <details>
 <summary>Ver planos técnicos acotados (Base for T, Base for pipe y Gripper)</summary>
@@ -562,27 +572,27 @@ Los tres componentes diseñados para la Estación 3 cuentan con planos de detall
 
 </details>
 
-#### 4.2.2 Verificación dimensional, tolerancias con PVC de 1/2" y sujeción del gripper
+#### 4.2.2 Verificación dimensional, tolerancias nominales con PVC de 1/2" y sujeción del gripper
 
-Tomando como referencia el diámetro exterior nominal de la tubería comercial de **PVC de 1/2"** (`Ø21,34 mm`, Pavco Wavin) y la geometría de los planos:
+Tomando como referencia el diámetro exterior nominal de la tubería comercial de **PVC de 1/2"** (`Ø21,34 mm`, norma NTC 382 / ASTM D1785) y la geometría de los planos:
 
-| Interfaz mecánica | Cota en plano CAD | Referencia PVC 1/2" (nominal) | Medición real (pie de rey) | Holgura / Interferencia nominal | Criterio de ajuste |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **Alojamiento tubo en `Base for pipe`** | `Ø22,18 mm` | `Ø21,34 mm` (OD tubo) | `[POR COMPLETAR: Ø real tubo]` | `+0,84 mm` diametral (`+0,42 mm`/lado) | **Ajuste deslizante holgado:** mantiene el tubo vertical y permite extracción axial sin atasco. |
-| **Centrado accesorio en `Base for T`** | `Ø20,74 mm` (resalte) / `Ø28,74 mm` (base) | `~Ø21,3 mm` (ID boca) / `~Ø27–28 mm` (OD boca) | `[POR COMPLETAR: Ø real accesorio]` | `~0,56 mm` holgura radial en centrado | **Guiado con antirotación:** el resalte de `13 mm` centra la boca y los pines de `8,95 mm` (`28,5 mm` de altura) restringen el giro durante la inserción. |
-| **Cavidad interior del `Gripper`** | `Ø21,64 mm` (`R10,82`) | `Ø21,34 mm` (OD tubo) | `[POR COMPLETAR: Ø real cavidad impresa]` | `+0,30 mm` diametral (`+0,15 mm`/lado) | **Asiento concéntrico:** abraza el tubo sin deformarlo una vez alojado. |
-| **Boca de entrada del `Gripper`** | `18,51 mm` | `Ø21,34 mm` (OD tubo) | `[POR COMPLETAR: abertura real impresa]` | `-2,83 mm` interferencia (`~1,42 mm`/lado) | **Retención elástica (*snap-fit*):** las paredes de `2,00 mm` flectan al entrar el tubo y lo retienen mecánicamente durante el traslado. |
+| Interfaz mecánica | Cota en plano CAD | Referencia PVC 1/2" (nominal) | Holgura / Interferencia nominal | Criterio de ajuste |
+| :--- | :---: | :---: | :---: | :--- |
+| **Alojamiento tubo en `Base for pipe`** | `Ø22,18 mm` | `Ø21,34 mm` (OD tubo) | `+0,84 mm` diametral (`+0,42 mm`/lado) | **Ajuste deslizante holgado:** mantiene el tubo vertical y permite extracción axial sin atasco. |
+| **Centrado accesorio en `Base for T`** | `Ø20,74 mm` (resalte) / `Ø28,74 mm` (base) | `~Ø21,3 mm` (ID boca) / `~Ø27–28 mm` (OD boca) | `~0,56 mm` holgura radial en centrado | **Guiado con antirotación:** el resalte de `13 mm` centra la boca y los pines de `8,95 mm` (`28,5 mm` de altura) restringen el giro durante la inserción. |
+| **Cavidad interior del `Gripper`** | `Ø21,64 mm` (`R10,82`) | `Ø21,34 mm` (OD tubo) | `+0,30 mm` diametral (`+0,15 mm`/lado) | **Asiento concéntrico:** abraza el tubo sin deformarlo una vez alojado. |
+| **Boca de entrada del `Gripper`** | `18,51 mm` | `Ø21,34 mm` (OD tubo) | `-2,83 mm` interferencia (`~1,42 mm`/lado) | **Retención elástica (*snap-fit*):** las paredes de `2,00 mm` flectan al entrar el tubo y lo retienen mecánicamente durante el traslado. |
 
 **Análisis de sujeción del `Gripper`:**
-- **Principio de agarre:** el efector final opera como una pinza elástica pasiva tipo "C" (*snap-fit*) de `18 mm` de altura de contacto. La boca de `18,51 mm` genera una interferencia de `2,83 mm` respecto al tubo de `Ø21,34 mm`, obligando a las paredes de `2,00 mm` de espesor a abrirse elásticamente al acoplar y cerrarse alrededor del tubo al quedar sentado en la cavidad de `Ø21,64 mm`.
+- **Principio de agarre:** el efector final opera como una pinza elástica pasiva tipo "C" (*snap-fit*) de `18 mm` de altura de contacto. La boca de `18,51 mm` genera una interferencia nominal de `2,83 mm` respecto al tubo de `Ø21,34 mm`, obligando a las paredes de `2,00 mm` de espesor a abrirse elásticamente al acoplar y cerrarse alrededor del tubo al quedar sentado en la cavidad de `Ø21,64 mm`.
 - **Resistencia estructural y montaje:** el nervio trasero de `7,25 mm` y los radios de acuerdo `R5` en la transición a la base de `10 mm` refuerzan la zona de mayor momento flector durante el acople y la inserción. Los dos orificios pasantes de `Ø5,8 mm` con avellanado `Ø9,75 mm` permiten fijación rígida con tornillos M5 a la placa adaptadora de la brida del Motoman MH6.
 - **Correspondencia con simulación:** en `RoboDK/proyecto_v2.py` este enganche mecánico se modela mediante `tool.AttachClosest()` y `tool.DetachAll(frame)` con pausas de estabilización de `0,5 s`. En un futuro despliegue físico deberá validarse la fatiga del polímero tras ciclos repetidos y la fuerza axial máxima de retención sin deslizamiento.
 
 #### 4.2.3 Validación del parámetro de encaje `d = 18.0 mm`
 
 - **Relación con la geometría de piezas y código:** en `proyecto_v2.py`, la subrutina `encajar()` ejecuta un desplazamiento lineal en el eje Z de la herramienta igual a `200.0 + d mm` (con `D_INICIAL = 18.0 mm`, tras haber levantado `Z_LEVANTAR = -200.0 mm`).
-- **Coherencia dimensional:** el valor inicial `d = 18.0 mm` es consistente con la profundidad típica de campana de los accesorios comerciales de PVC de 1/2" (`~16–19 mm`), con la altura útil de la mordaza del `Gripper` (`18 mm`) y con la profundidad del collarín de `Base_Pipe` (`16,8 mm`).
-- **Ajuste en operación:** dado que las uniones son desmontables (sin adhesivo) y presentan tolerancias propias tanto del PVC comercial como de la contracción en impresión 3D FDM, el parámetro `d` se expone en el HMI (`HMI_D`) para calibrar en vivo la profundidad exacta de encaje sin sobrecargar los soportes `Base for T` ni la muñeca del robot.
+- **Coherencia dimensional:** el valor inicial `d = 18.0 mm` es consistente con la profundidad típica de campana de los accesorios comerciales de PVC de 1/2" (`~16–19 mm`), con la altura útil de la mordaza del `Gripper` (`18 mm`) y con la profundidad del collarín de `Base for pipe` (`16,8 mm`).
+- **Ajuste en operación:** dado que las uniones son desmontables (sin adhesivo) y presentan tolerancias propias tanto del PVC comercial como de la contracción en impresión 3D, el parámetro `d` se expone en el HMI (`HMI_D`) para calibrar en vivo la profundidad exacta de encaje sin sobrecargar los soportes `Base for T` ni la muñeca del robot.
 
 ### 4.3 Modelos CAD y fabricación física (Impresión 3D)
 
@@ -599,93 +609,70 @@ Para sustituir la ausencia del robot auxiliar Pincher P3 y garantizar repetibili
 ![Resultado físico de la base de la receta](Images/resultado_baseT.jpeg)
 
 - **Propósito:** Fijar y orientar el accesorio base de la receta sobre la mesa de trabajo para absorber los esfuerzos de inserción axial del Motoman MH6.
-- **Detalles de diseño y fabricación:** `[POR COMPLETAR: dimensiones principales, material de impresión, relleno %, tiempo de impresión y ajuste observado con el accesorio de PVC de 1/2"]`.
+- **Geometría principal (CAD):** Placa de `200 × 140 mm` (altura total `28,5 mm`) con alojamiento concéntrico de centrado (`Ø20,74 mm` / `Ø28,74 mm`, resalte de `13 mm`) y dos pines guía laterales de `8,95 mm` para restringir el giro del accesorio.
 
 #### Base de los tubos (`Base for pipe.step`)
 
 ![Resultado físico de la base de los tubos](Images/resultado_pipe.jpeg)
 
 - **Propósito:** Posicionar los tramos de tubería de PVC de 1/2" en el punto de recogida (`Target 2`), garantizando concentricidad y extracción sin atascos.
-- **Detalles de diseño y fabricación:** `[POR COMPLETAR: dimensiones principales, material de impresión, relleno %, tiempo de impresión y estabilidad observada durante las pruebas]`.
+- **Geometría principal (CAD):** Placa de `200 × 140 × 3 mm` (altura total `19,8 mm`) con collarín vertical de `Ø22,18 mm` de diámetro interior (`16,8 mm` de altura útil) para guiado axial del tubo de PVC de 1/2".
 
 #### Efector final (`Gripper.step`)
 
 ![Resultado físico del gripper](Images/resultado_gripper.jpeg)
 
 - **Propósito:** Interfaz mecánica diseñada para montarse en la brida del Yaskawa Motoman MH6 y sujetar/liberar los tramos de tubo durante las rutinas de ensamblaje.
-- **Detalles de diseño y fabricación:** `[POR COMPLETAR: mecanismo de accionamiento/sujeción, acople a la brida del MH6, material, relleno % y pruebas manuales de agarre]`.
+- **Geometría principal (CAD):** Base de `40 × 40 × 10 mm` (altura total `28 mm`) con dos taladros `Ø5,8 mm` avellanados (`Ø9,75 mm`) para tornillería M5 y mordaza elástica tipo "C" (*snap-fit*) de `18 mm` de altura (`Ø21,64 mm` interior y boca de entrada de `18,51 mm`).
 
 ---
 
-## 5. Pruebas y resultados
+## 5. Plan de pruebas funcionales (Simulación Estación 3)
 
-### 5.1 Matriz de pruebas funcionales — Simulación Estación 3 (Yaskawa Motoman MH6)
+La siguiente matriz define los casos funcionales correspondientes a la lógica implementada en `RoboDK/proyecto_v2.py` integrada con el HMI (`HMI/panel_grap_hmi.py`) sobre el entorno de simulación en RoboDK:
 
-> **Nota:** Todas las pruebas funcionales corresponden al entorno de **simulación completa en RoboDK integrado con el HMI (`panel_grap_hmi.py`)**, dado que no hubo acceso al robot físico por ausencia del laboratorista.
-
-| ID | Descripción | Condición inicial | Entrada | Resultado esperado | Resultado obtenido | Estado | Evidencia |
-| :---: | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
-| `PR-01` | `START` sin rutina | `IDLE=1`, `READY=1`, `R1=0`, `R2=0` | Pulso `START` (400 ms) | Robot no se mueve; aviso en log; `DONE=0`, `READY=1`. | `[POR COMPLETAR]` | Pendiente | `[POR COMPLETAR]` |
-| `PR-02` | Rutina 1 (T y dos tubos) | `READY=1`, `R1=1`, `R2=0` | Pulso `START` | Coloca tubo en `Target izq` y `Target der`, vuelve a `Home`, `DONE=1`. | `[POR COMPLETAR]` | Pendiente | `[POR COMPLETAR]` |
-| `PR-03` | Rutina 2 (Unión) | `READY=1`, `R1=0`, `R2=1` | Pulso `START` | Coloca tubo en `Target arriba`, vuelve a `Home`, `DONE=1`. | `[POR COMPLETAR]` | Pendiente | `[POR COMPLETAR]` |
-| `PR-04` | Rutina 3 (Codo izq.) | `READY=1`, `R1=1`, `R2=1` | Pulso `START` | Coloca tubo en `Target izq`, vuelve a `Home`, `DONE=1`. | `[POR COMPLETAR]` | Pendiente | `[POR COMPLETAR]` |
-| `PR-05` | `STOP` en movimiento | Rutina 1 en curso (`RUN=1`) | Activar `STOP` | Freno inmediato (`robot.Stop()`), `FAULT=1`, `WAIT=1`, pieza no se suelta. | `[POR COMPLETAR]` | Pendiente | `[POR COMPLETAR]` |
-| `PR-06` | `START` sin `RESET` | `STOP` liberado, `paro_activo=True` | Pulso `START` | `START` ignorado; aviso en log (*requiere RESET*). | `[POR COMPLETAR]` | Pendiente | `[POR COMPLETAR]` |
-| `PR-07` | Recuperación con `HOME` | `STOP` liberado, `paro_activo=True` | Pulso `HOME` | Va a `Home`; mantiene `FAULT=1` hasta `RESET`. | `[POR COMPLETAR]` | Pendiente | `[POR COMPLETAR]` |
-| `PR-08` | `RESET` + `START` | `STOP` liberado, `paro_activo=True` | `RESET`, luego `START` | Limpia `FAULT`/`DONE`, activa `READY=1`, ejecuta rutina completa. | `[POR COMPLETAR]` | Pendiente | `[POR COMPLETAR]` |
-| `PR-09` | Cambio de `d` en vivo | `READY=1`, `d=18.0` | Cambiar `d` y `Aplicar d` | `encajar()` usa el nuevo valor `200 + d` mm. | `[POR COMPLETAR]` | Pendiente | `[POR COMPLETAR]` |
-| `PR-10` | Cierre ordenado HMI | Programa corriendo | *Terminar programa principal* | `HMI_SALIR=1`, termina limpiamente, estado *Programa detenido*. | `[POR COMPLETAR]` | Pendiente | `[POR COMPLETAR]` |
-
-### 5.2 Indicadores de desempeño de la Estación 3 (Manual vs. Simulación automatizada)
-
-| Indicador | Meta declarada | Resultado manual | Resultado en simulación (Estación 3) | Observaciones |
-| :--- | :---: | :---: | :---: | :--- |
-| Éxito de recogida/colocación (*pick & place*) | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
-| Éxito de ensamblaje (Rutinas 1, 2 y 3) | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
-| Tiempo de ciclo por rutina (s) | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
-| Consistencia geométrica / repetibilidad | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
-| Disponibilidad de la estación | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
-
-- **Fallas encontradas y análisis:** `[POR COMPLETAR: documentar incidencias encontradas durante la simulación en RoboDK y pruebas de ajuste de los soportes impresos en 3D]`.
+| ID | Descripción | Condición inicial | Entrada | Resultado esperado |
+| :---: | :--- | :--- | :--- | :--- |
+| `PR-01` | `START` sin rutina | `IDLE=1`, `READY=1`, `R1=0`, `R2=0` | Pulso `START` (400 ms) | Robot no se mueve; aviso en log; `DONE=0`, `READY=1`. |
+| `PR-02` | Rutina 1 (T y dos tubos) | `READY=1`, `R1=1`, `R2=0` | Pulso `START` | Coloca tubo en `Target izq` y `Target der`, vuelve a `Home`, `DONE=1`. |
+| `PR-03` | Rutina 2 (Unión) | `READY=1`, `R1=0`, `R2=1` | Pulso `START` | Coloca tubo en `Target arriba`, vuelve a `Home`, `DONE=1`. |
+| `PR-04` | Rutina 3 (Codo izq.) | `READY=1`, `R1=1`, `R2=1` | Pulso `START` | Coloca tubo en `Target izq`, vuelve a `Home`, `DONE=1`. |
+| `PR-05` | `STOP` en movimiento | Rutina 1 en curso (`RUN=1`) | Activar `STOP` | Freno inmediato (`robot.Stop()`), `FAULT=1`, `WAIT=1`, pieza no se suelta. |
+| `PR-06` | `START` sin `RESET` | `STOP` liberado, `paro_activo=True` | Pulso `START` | `START` ignorado; aviso en log (*requiere RESET*). |
+| `PR-07` | Recuperación con `HOME` | `STOP` liberado, `paro_activo=True` | Pulso `HOME` | Va a `Home`; mantiene `FAULT=1` y `WAIT=1` hasta `RESET`. |
+| `PR-08` | `RESET` + `START` | `STOP` liberado, `paro_activo=True` | `RESET`, luego `START` | Limpia `FAULT`/`DONE`, activa `READY=1`, ejecuta rutina completa. |
+| `PR-09` | Cambio de `d` en vivo | `READY=1`, `d=18.0` | Cambiar `d` y pulsar `Aplicar d` | `encajar()` usa el nuevo valor `200 + d` mm. |
+| `PR-10` | Cierre ordenado HMI | Programa corriendo | *Terminar programa principal* | `HMI_SALIR=1`, `RUN=0`, `READY=0`, `IDLE=1`, estado *Programa detenido*. |
 
 ---
 
-## 6. Vídeos y evidencias
+## 6. Evidencias gráficas del repositorio
 
-- **Enlace al vídeo final:** `[POR COMPLETAR: enlace de YouTube / Drive — incluir introducción institucional de LabSIR]`.
-- **Guion del vídeo:**
-  1. Introducción institucional de LabSIR y presentación de los integrantes del equipo.
-  2. Contexto de la Estación 3 dentro de la línea y aclaración del alcance (simulación completa del Motoman MH6 + HMI sin PhantomX Pincher P3 ni despliegue en robot real por ausencia del laboratorista).
-  3. Presentación del diseño CAD y los componentes impresos en 3D (`Base for T`, `Base for pipe`, `Gripper`).
-  4. Demostración en vivo de la simulación en RoboDK + HMI (`panel_grap_hmi.py`): diseño visual blanco/lila, selección de rutinas, ejecución completa, paro `STOP` en movimiento, recuperación con `HOME`/`RESET` y ajuste en vivo de `d`.
-  5. Conclusiones y trabajo futuro.
-- **Imágenes ya incluidas en `Images/`:**
-  - `hmi.png`, `frames.png`, `robodk_frames_targets.png`
-  - `resultado_baseT.jpeg`, `resultado_pipe.jpeg`, `resultado_gripper.jpeg`
-  - `te_icon.png`, `codo_icon.png`, `union_icon.png`
+Los recursos gráficos y evidencias visuales del proyecto se encuentran organizados en la carpeta `Images/`:
+
+- **Simulación y HMI:** `hmi.png`, `frames.png`, `robodk_frames_targets.png`.
+- **Distribución de celda y planos acotados:** `plano_planta_estacion3.jpeg`, `Base for T Drawing 1.png`, `Base_Pipe Drawing 1.png`, `gripper Drawing 1.png`.
+- **Fabricación física en impresión 3D:** `resultado_baseT.jpeg`, `resultado_pipe.jpeg`, `resultado_gripper.jpeg`.
+- **Iconos de recetas del HMI:** `te_icon.png`, `union_icon.png`, `codo_icon.png`.
 
 ---
 
-## 7. Responsables y bitácora
+## 7. Responsables y registro de hitos
 
 ### 7.1 Matriz de responsabilidades (Estación 3)
 
 | Integrante | Rol principal | Evidencia verificable | Estado |
 | :--- | :--- | :--- | :---: |
-| Diego A. Barragan M. | Documentación, modelado y control de robots | Modelos, planos e impresion | FINALIZADO |
-| Julieth M. Rojas C. | Programación, simulación y control de robots | Codigo y Video Simulacion | FINALIZADO |
-| Isaac Jordán Oviedo | Asistente | FINALIZADO |
-| Felipe Vargas  |Asistencia | | FINALIZADO |
+| Diego A. Barragan M. | Documentación, modelado y control de robots | Modelos, planos e impresión | FINALIZADO |
+| Julieth M. Rojas C. | Programación, simulación y control de robots | Código y video de simulación | FINALIZADO |
+| Isaac Jordán Oviedo | Asistente | — | FINALIZADO |
+| Luis Felipe Vargas Bernal | Control y operación del manipulador | — | FINALIZADO |
 
-### 7.2 Bitácora cronológica
+### 7.2 Registro de hitos técnicos y lecciones aprendidas
 
-| Fecha | Autor | Cambio / Actividad | Aporte al proyecto | Lecciones aprendidas |
-| :--- | :--- | :--- | :--- | :--- |
-| `[POR COMPLETAR]` | `[POR COMPLETAR]` | Migración de script base a control por E/S simuladas y HMI externo en `tkinter`. | Separación de interfaz y lógica; vigilancia de `STOP` en movimiento. | `getDI()`/`getParam()` devuelven texto; es obligatorio convertir a número (`a_bit`) para no evaluar `"0"` como verdadero. |
-| `[POR COMPLETAR]` | `[POR COMPLETAR]` | Búsqueda de targets restringida por frame padre (`Mesa` y `Pieza`). | Resolvió ambigüedad entre los dos `Target 2` de la estación. | En RoboDK conviene buscar targets en `frame.Childs()` cuando hay nombres repetidos. |
-| `[POR COMPLETAR]` | `[POR COMPLETAR]` | Reajuste de alcance sin PhantomX Pincher P3 y sin acceso a robot real. | Se definieron *fixtures* fijos y se completó la validación integral en simulación RoboDK + HMI ante la falta de respuesta del equipo de P3 y la ausencia del laboratorista. | Documentar tempranamente dependencias externas permite mantener un entregable funcional y verificable. |
-| `[POR COMPLETAR]` | `[POR COMPLETAR]` | Diseño CAD (`.step`), impresión 3D y rediseño estético del HMI. | Validación física de `Base for T`, `Base for pipe` y `Gripper`, y creación de una HMI clara y estéticamente coherente (blanco y lila). | Una interfaz intuitiva con retroalimentación visual clara reduce errores de operación. |
-
----
-
-
+| Cambio / Actividad | Aporte al proyecto | Lecciones aprendidas |
+| :--- | :--- | :--- |
+| Migración de script base a control por E/S simuladas y HMI externo en `tkinter`. | Separación de interfaz y lógica; vigilancia de `STOP` en movimiento. | `getDI()`/`getParam()` devuelven texto; es obligatorio convertir a número (`a_bit`) para no evaluar `"0"` como verdadero. |
+| Búsqueda de targets restringida por frame padre (`Mesa` y `Pieza`). | Resolvió ambigüedad entre los dos `Target 2` de la estación. | En RoboDK conviene buscar targets en `frame.Childs()` cuando hay nombres repetidos. |
+| Reajuste de alcance sin PhantomX Pincher P3 y sin acceso a robot real. | Se definieron *fixtures* fijos y se completó la validación integral en simulación RoboDK + HMI ante la falta de respuesta del equipo de P3 y la ausencia del laboratorista. | Documentar tempranamente dependencias externas permite mantener un entregable funcional y verificable. |
+| Diseño CAD (`.step`), impresión 3D y rediseño estético del HMI. | Validación física de `Base for T`, `Base for pipe` y `Gripper`, y creación de una HMI clara y estéticamente coherente (blanco y lila). | Una interfaz intuitiva con retroalimentación visual clara reduce errores de operación. |
