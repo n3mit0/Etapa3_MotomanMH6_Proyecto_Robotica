@@ -672,10 +672,10 @@ Para sustituir la ausencia del robot auxiliar Pincher P3 y garantizar repetibili
 
 | Integrante | Rol principal | Evidencia verificable | Estado |
 | :--- | :--- | :--- | :---: |
-| Diego A. Barragan M. | Documentación, modelado y control de robots | `[POR COMPLETAR]` | En curso |
-| Julieth M. Rojas C. | Programación, simulación y control de robots | `[POR COMPLETAR]` | En curso |
-| Isaac Jordán Oviedo | Asistente | `[POR COMPLETAR]` | En curso |
-| Felipe Vargas  |Asistencia | | En curso |
+| Diego A. Barragan M. | Documentación, modelado y control de robots | Modelos, planos e impresion | FINALIZADO |
+| Julieth M. Rojas C. | Programación, simulación y control de robots | Codigo y Video Simulacion | FINALIZADO |
+| Isaac Jordán Oviedo | Asistente | FINALIZADO |
+| Felipe Vargas  |Asistencia | | FINALIZADO |
 
 ### 7.2 Bitácora cronológica
 
